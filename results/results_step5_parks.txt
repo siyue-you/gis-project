@@ -1,0 +1,39 @@
+Correlation of log distances (universities vs parks): 0.44
+
+--- Model 1 ---
+                  Estimate       S.E.   CI95.lo    CI95.hi Ztest       Zval
+(Intercept)     -0.6844614 0.07950997 -0.840298 -0.5286247   ***  -8.608498
+log(D_im + 0.1) -1.1945031 0.07030469 -1.332298 -1.0567085   *** -16.990376
+
+--- Model 2 ---
+                   Estimate       S.E.    CI95.lo    CI95.hi Ztest       Zval
+(Intercept)       0.3063217 0.08543492  0.1388723  0.4737710   ***   3.585438
+log(D_im + 0.1)  -0.9481503 0.07924474 -1.1034671 -0.7928334   *** -11.964835
+log(Dp_im + 0.1) -1.1301895 0.06687270 -1.2612576 -0.9991214   *** -16.900611
+
+--- LRT ---
+Analysis of Deviance Table
+
+Model 1: ~log(D_im + 0.1) 	 Poisson
+Model 2: ~log(D_im + 0.1) + log(Dp_im + 0.1) 	 Poisson
+  Npar Df Deviance  Pr(>Chi)    
+1    2                          
+2    3  1   215.51 < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+AIC: model 1 = 868.5, model 2 = 655.0
+
+--- DCLF under model 2 ---
+
+	Diggle-Cressie-Loosmore-Ford test of fitted Poisson model
+	Monte Carlo test based on 999 simulations
+	Summary function: g[inhom](r)
+	Reference function: sample mean
+	Alternative: two.sided
+	Interval of distance values: [0.1, 2] km
+	Test statistic: Integral of squared absolute deviation
+	Deviation = leave-one-out
+
+data:  fit2
+u = 35.091, rank = 17, p-value = 0.017
+

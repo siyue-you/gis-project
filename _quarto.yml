@@ -1,0 +1,32 @@
+project:
+  type: manuscript
+  output-dir: docs
+  render:
+    - index.qmd        # only the manuscript; stray files (e.g. iCloud copies) are not treated as notebooks
+
+manuscript:
+  article: index.qmd
+  code-links:
+    - repo
+
+format:
+  html:
+    df-print: kable
+    css: style.css               # from the course template (Caslon font)
+    mainfont: "Caslon, serif"
+    toc: true
+    code-fold: true
+    code-summary: "Code"
+  pdf:
+    pdf-engine: xelatex
+    CJKmainfont: "Songti SC"   # macOS font, needed for the Chinese characters in the PDF
+    fontsize: 11pt
+    geometry:
+      - margin=1in             # default KOMA text block is narrow, which squeezes the tables
+    link-citations: true
+    prefer-html: true
+
+execute:
+  freeze: auto        # re-run a file only when its code changes
+  warning: false
+  message: false

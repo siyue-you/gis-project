@@ -1,0 +1,58 @@
+# API key: never commit
+amap_key.txt
+
+# Quarto cache (docs/ and _freeze/ must NOT be ignored: GitHub Pages and freeze need them)
+/.quarto/
+
+# system / R session files
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+
+**/*.quarto_ipynb
+
+
+# lookup lists sent to family and friends (not part of the project)
+notes/
+
+# temporary files Quarto writes to the project root while rendering (the real output is in docs/)
+/index.html
+/index-preview.html
+/index.embed.ipynb
+/index.out.ipynb
+/index_files/
+/index.tex
+/site_libs/
+
+# backups of earlier drafts (kept locally, not published)
+scripts/archive/
+
+# duplicate copies created by macOS/iCloud sync, e.g. "leaflet 2.js"
+* [0-9].*
+* [0-9][0-9].*
+
+# not used in the manuscript (kept locally, not published)
+showcase.html
+scripts/step4_replot.R
+scripts/step9_*.R
+results/step9_objects.rds
+results/results_step9_*
+figures/fig1_points_universities.png
+figures/fig2_kernel_intensity.png
+figures/fig3_rhohat_envelope.png
+figures/fig4_pcf_csr.png
+figures/fig4b_pcf_csr_zoom.png
+figures/fig5_pcfinhom.png
+figures/fig5b_pcfinhom_zoom.png
+figures/fig6_points_universities_parks.png
+figures/fig7_rhohat_parks.png
+figures/fig8_pcfinhom_parks_zoom.png
+figures/fig8b_pcf_two_models.png
+figures/fig9_map_window10_v2.png
+figures/fig9_window10_map.png
+figures/fig10_window10_kernel.png
+figures/fig11_window10_rhohat_univ.png
+figures/fig12_window10_rhohat_parks.png
+figures/fig13_window10_pcfinhom.png
+figures/fig17_scan_test.png

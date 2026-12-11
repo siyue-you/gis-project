@@ -1,0 +1,110 @@
+Step 6 robustness check: six core + four near-suburban districts
+
+n = 244 filers (of 249 in Beijing); 17 duplicated locations jittered
+area = 5666 km2; average intensity = 0.043 per km2
+
+--- H1: median distance test ---
+[broad (42)] median distance to nearest university: observed 2.06 km; CSR median 16.90 km (95%: 14.85-18.96); one-sided p = 0.001
+[narrow (PKU + Tsinghua)] median distance to nearest university: observed 8.33 km; CSR median 32.06 km (95%: 29.61-34.42); one-sided p = 0.001
+
+Correlation of log distances (universities vs parks): 0.73
+
+--- Model 1: universities ---
+                  Estimate       S.E.   CI95.lo    CI95.hi Ztest      Zval
+(Intercept)     -0.9584312 0.07432406 -1.104104 -0.8127587   *** -12.89530
+log(D_im + 0.1) -1.1479134 0.04299853 -1.232189 -1.0636379   *** -26.69658
+
+--- Model 2: universities + parks ---
+                   Estimate       S.E.      CI95.lo    CI95.hi Ztest       Zval
+(Intercept)       0.1524883 0.08166696 -0.007576031  0.3125526         1.867197
+log(D_im + 0.1)  -0.7313955 0.05822265 -0.845509762 -0.6172812   *** -12.562043
+log(Dp_im + 0.1) -1.1868063 0.05263091 -1.289961016 -1.0836516   *** -22.549606
+
+--- LRT ---
+Analysis of Deviance Table
+
+Model 1: ~log(D_im + 0.1) 	 Poisson
+Model 2: ~log(D_im + 0.1) + log(Dp_im + 0.1) 	 Poisson
+  Npar Df Deviance  Pr(>Chi)    
+1    2                          
+2    3  1   377.39 < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+AIC: model 1 = 1451.6, model 2 = 1076.2
+
+--- Filers within 1 km of each park: observed vs. expected ---
+                     park scope n_obs n_unique_loc exp_model1 exp_model2
+         模数世界（亦庄）  near    14            5       0.07       1.04
+           中关村创业大街 core6    16           15       1.30       6.06
+   丰台科技园（总部基地） core6     3            3       0.09       1.16
+               清华科技园 core6    16           15       2.18       8.06
+           中关村石景山园 core6     3            3       0.16       1.66
+             中关村软件园 core6     5            5       0.39       2.98
+                   首钢园 core6     2            2       0.11       1.31
+         上地信息产业基地 core6     6            6       0.53       3.95
+         中关村东升科技园 core6     3            3       0.22       2.01
+               望京科技园 core6     3            3       0.30       2.50
+   电子城科技园（酒仙桥） core6     2            2       0.32       2.69
+       德胜科技园（西城） core6     2            2       0.99       5.33
+             中关村东城园 core6     1            1       0.59       3.73
+       未来科学城（昌平）  near     0            0       0.06       0.85
+ 中关村生命科学园（昌平）  near     0            0       0.31       2.50
+ obs_over_exp2
+         13.46
+          2.64
+          2.59
+          1.99
+          1.81
+          1.68
+          1.53
+          1.52
+          1.49
+          1.20
+          0.74
+          0.38
+          0.27
+          0.00
+          0.00
+
+--- DCLF under model 1 (universities) ---
+
+	Diggle-Cressie-Loosmore-Ford test of fitted Poisson model
+	Monte Carlo test based on 999 simulations
+	Summary function: g[inhom](r)
+	Reference function: sample mean
+	Alternative: two.sided
+	Interval of distance values: [0.1, 2] km
+	Test statistic: Integral of squared absolute deviation
+	Deviation = leave-one-out
+
+data:  fit1
+u = 43971, rank = 1, p-value = 0.001
+
+--- DCLF under model 2 (universities + parks) ---
+
+	Diggle-Cressie-Loosmore-Ford test of fitted Poisson model
+	Monte Carlo test based on 999 simulations
+	Summary function: g[inhom](r)
+	Reference function: sample mean
+	Alternative: two.sided
+	Interval of distance values: [0.1, 2] km
+	Test statistic: Integral of squared absolute deviation
+	Deviation = leave-one-out
+
+data:  fit2
+u = 466.3, rank = 7, p-value = 0.007
+
+--- DCLF under model 2, unique locations (n = 227) ---
+
+	Diggle-Cressie-Loosmore-Ford test of fitted Poisson model
+	Monte Carlo test based on 999 simulations
+	Summary function: g[inhom](r)
+	Reference function: sample mean
+	Alternative: two.sided
+	Interval of distance values: [0.1, 2] km
+	Test statistic: Integral of squared absolute deviation
+	Deviation = leave-one-out
+
+data:  fit2_u
+u = 252.89, rank = 10, p-value = 0.01
+

@@ -1,0 +1,46 @@
+Step 5b: universities vs. parks, fitted in both orders
+
+=== Core six districts (main analysis): n = 192 filers, area = 1376 km2 ===
+
+Model                       AIC   Deviance drop vs CSR
+CSR (null)               1142.2                    0.0
+universities only         868.5                  275.6
+parks only                788.4                  355.8
+universities + parks      655.0                  491.1
+
+Coefficients on log distance (doubling the distance multiplies intensity by 2^b):
+  universities only:     universities -1.19
+  parks only:            parks -1.33
+  universities + parks:  universities -0.95, parks -1.13
+
+Adding parks to a universities-only model: deviance drop 215.5 (step 5/6 LRT)
+Adding universities to a parks-only model: deviance drop 135.4
+
+Split of the total improvement over CSR (491.1):
+  unique to universities:  135.4 (27.6%)
+  unique to parks:         215.5 (43.9%)
+  shared:                  140.3 (28.6%)
+
+
+=== Core six + near suburbs (robustness): n = 244 filers, area = 5666 km2 ===
+
+Model                       AIC   Deviance drop vs CSR
+CSR (null)               2024.8                    0.0
+universities only        1451.6                  575.2
+parks only               1217.1                  809.7
+universities + parks     1076.2                  952.6
+
+Coefficients on log distance (doubling the distance multiplies intensity by 2^b):
+  universities only:     universities -1.15
+  parks only:            parks -1.42
+  universities + parks:  universities -0.73, parks -1.19
+
+Adding parks to a universities-only model: deviance drop 377.4 (step 5/6 LRT)
+Adding universities to a parks-only model: deviance drop 142.9
+
+Split of the total improvement over CSR (952.6):
+  unique to universities:  142.9 (15.0%)
+  unique to parks:         377.4 (39.6%)
+  shared:                  432.3 (45.4%)
+
+

@@ -1,0 +1,28 @@
+
+	Diggle-Cressie-Loosmore-Ford test of fitted Poisson model
+	Monte Carlo test based on 999 simulations
+	Summary function: g[inhom](r)
+	Reference function: sample mean
+	Alternative: two.sided
+	Interval of distance values: [0.1, 2] km
+	Test statistic: Integral of squared absolute deviation
+	Deviation = leave-one-out
+
+data:  fit
+u = 172.28, rank = 1, p-value = 0.001
+
+
+--- unique locations ---
+
+	Diggle-Cressie-Loosmore-Ford test of fitted Poisson model
+	Monte Carlo test based on 999 simulations
+	Summary function: g[inhom](r)
+	Reference function: sample mean
+	Alternative: two.sided
+	Interval of distance values: [0.1, 2] km
+	Test statistic: Integral of squared absolute deviation
+	Deviation = leave-one-out
+
+data:  fit_u
+u = 168.58, rank = 1, p-value = 0.001
+

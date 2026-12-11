@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap');
+
+@font-face {
+  font-family: "Caslon";
+  src: url("assets/adobe-caslon-pro-4.otf") format("opentype");
+}
+
+/* Body text: Libre Caslon Text, a Caslon drawn for screens (thicker strokes, larger x-height),
+   because Adobe Caslon looks thin on screen; headings keep Adobe Caslon */
+body {
+  font-family: "Libre Caslon Text", "Caslon", serif;
+  color: #1a1a1a;
+}
+h1, h2, h3, h4, h5, h6, .title, .subtitle {
+  font-family: "Caslon", serif;
+}
+
+
+/* Title banner: color only behind the title and author; abstract and keywords on white */
+.quarto-title-banner > div:has(> .abstract),
+.quarto-title-banner > div:has(> .keywords) {
+  background: #fff;
+  box-shadow: 0 0 0 100vmax #fff;
+  clip-path: inset(-2px -100vmax);  /* 2px overlap hides hairline gaps between the white blocks */
+}
+.quarto-title-banner > div:has(> .abstract) *,
+.quarto-title-banner > div:has(> .keywords) * {
+  color: #212529 !important;
+}
+.quarto-title-banner > div:has(> .abstract) .block-title,
+.quarto-title-banner > div:has(> .keywords) .block-title {
+  color: #6c757d !important;
+}
+.quarto-title-banner > div:has(> .abstract) {
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+}
+/* No colored band under the keywords: move the banner's bottom padding into the white area */
+.quarto-title-banner {
+  padding-bottom: 0 !important;
+}
+.quarto-title-banner > div:has(> .keywords) {
+  padding-bottom: 1rem;
+}
+/* Code links (GitHub Repo) on white too, so no dark band below the keywords */
+.quarto-title-banner .quarto-other-links-text-target {
+  background: #fff;
+  box-shadow: 0 0 0 100vmax #fff;
+  clip-path: inset(-2px -100vmax);  /* 2px overlap hides hairline gaps between the white blocks */
+  padding-bottom: 1rem;
+}
+.quarto-title-banner .quarto-other-links-text-target .quarto-title-meta-heading {
+  color: #6c757d !important;
+}
+.quarto-title-banner .quarto-other-links-text-target a,
+.quarto-title-banner .quarto-other-links-text-target a * {
+  color: #0d366b !important;
+}
+/* "Other formats: PDF" link readable on the dark banner */
+.quarto-title-banner .quarto-alternate-formats a,
+.quarto-title-banner .quarto-alternate-formats a * {
+  color: #fff !important;
+  opacity: 0.9;
+}
+/* Base size; Libre Caslon Text has a larger x-height than Adobe Caslon, so 18px reads comfortably */
+html {
+  font-size: 18px;
+}
+/* Interactive maps: compact legend so it covers less of the map */
+.leaflet .info.legend {
+  font-size: 11.5px;
+  line-height: 1.35;
+  padding: 5px 8px;
+}
+.leaflet .info.legend i {
+  width: 11px;
+  height: 11px;
+  margin-top: 1px;
+  margin-right: 5px;
+}

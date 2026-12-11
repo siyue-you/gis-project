@@ -1,0 +1,250 @@
+﻿unit,district,models,name_en,sector,desc_en,confidence,source
+小米科技有限责任公司,海淀区,小爱同学AI助手；小米大语言模型；小米澎湃视觉；小米澎湃影像；小米澎湃感知；Xiaomi MiMo；小米澎湃AI,Xiaomi,"Devices, chips & robotics","Smartphone and consumer-electronics maker; files its own LLMs, the XiaoAi voice assistant and the MiMo models.",high,general knowledge
+北京面壁智能科技有限责任公司,海淀区,面壁露卡LUCA；MiniCPM；MiniCPM-V；MiniCPM-O；法治·复议,ModelBest,Foundation models,"Tsinghua-linked startup known for MiniCPM, a family of small language and multimodal models that run on devices.",high,general knowledge
+煤炭科学研究总院有限公司,朝阳区,太阳石矿山；煤科矿安；矿山百通；云控；地遁,China Coal Research Institute (CCTEG),"Industry, energy & construction",State-owned coal-mining research group; its models target mine safety and mining operations.,high,general knowledge
+北京快手科技有限公司,海淀区,快意大模型；可图大模型；可灵；KwaiKeye,Kuaishou,Consumer internet,Short-video platform; developer of the Kling video-generation model and the KwaiYii LLM.,high,general knowledge
+北京百度网讯科技有限公司,海淀区,文心一言；千帆；百度蒸汽机,Baidu,Foundation models,Search-engine company; developer of the ERNIE models and the ERNIE Bot (文心一言) chatbot.,high,general knowledge
+中电信人工智能科技（北京）有限公司,西城区,星辰语义大模型；星辰多模态大模型；星辰语音大模型,China Telecom AI (TeleAI),Telecom,"China Telecom's AI subsidiary; develops the TeleChat (星辰) language, speech and multimodal models.",high,general knowledge
+腾讯云计算（北京）有限责任公司,海淀区,腾讯云行业大模型；Youtu-llm；Echo,Tencent Cloud,Enterprise software & cloud,Beijing entity of Tencent's cloud business; offers industry models to business clients.,high,general knowledge
+北京比特易湃信息技术有限公司,海淀区,蓝图大模型；易笔生花；易灵析,Bitauto (Yiche),Automotive & mobility,"Operating company of Yiche (易车), an online car information and sales platform.",medium,general knowledge
+北京智源人工智能研究院,海淀区,Emu文生图；Emu文生视频；可乐,Beijing Academy of Artificial Intelligence (BAAI),Research institutes & universities,Nonprofit AI research institute; developer of the Emu multimodal models.,high,general knowledge
+中国航天科技创新研究院,西城区,天玄·开物；天玄·成务；天玄·千河,China Academy of Aerospace Science and Innovation,Research institutes & universities,Innovation institute of China's state aerospace conglomerate (CASC).,medium,general knowledge
+北京智谱华章科技有限公司,海淀区,智谱清言（ChatGLM）；智谱端侧,Zhipu AI,Foundation models,Tsinghua spin-off behind the GLM models and the ChatGLM (智谱清言) assistant.,high,general knowledge
+昆仑万维科技股份有限公司,东城区,“天工”大模型；天工图像,Kunlun Tech,Consumer internet,"Internet company (Opera browser, games); develops the Skywork (天工) models.",high,general knowledge
+北京字跳网络技术有限公司,海淀区,福禄瓜；豆包语音,ByteDance,Consumer internet,ByteDance subsidiary; files Doubao (豆包) voice features.,high,general knowledge
+北京衔远科技有限公司,海淀区,衔远品商大模型；摹小仙,Frontis,Enterprise software & cloud,Startup founded by former JD executive Zhou Bowen; builds models for product design and consumer insight.,medium,general knowledge
+北京网聘信息技术有限公司,朝阳区,智联招聘APP--AI改简历新功能；智联招聘APP—AI招聘助手新功能,Zhaopin,Consumer internet,"Operator of Zhaopin (智联招聘), a major online recruitment site; files AI résumé and recruiting assistants.",high,general knowledge
+北京车励行信息技术有限公司,顺义区,MindGPT；MindDiffusion图像生成模型,Li Auto,Automotive & mobility,"Li Auto entity; files MindGPT, Li Auto's in-car assistant model.",high,general knowledge
+北京爱奇艺科技有限公司,海淀区,爱奇艺AI对话产品；奇智大模型,iQIYI,Consumer internet,Online video-streaming platform.,high,general knowledge
+贝壳找房（北京）科技有限公司,海淀区,贝壳ChatHome语言大模型；贝壳梦想家大模型,Beike (KE Holdings),Consumer internet,Real-estate brokerage platform; files home-search and interior-design models.,high,general knowledge
+北京元石科技有限公司,海淀区,元石大模型；元石文生图,Yuanshi Technology,"Video, image & 3D generation","Multimodal AI startup founded in 2023 by Wang Changhu, former director of ByteDance's AI Lab.",medium,36kr 2023-04-26 (https://www.36kr.com/p/2224671894111877)
+北京五八信息技术有限公司,海淀区,58同城灵犀大模型（ChatLing）；临感VL,58.com,Consumer internet,Online classifieds platform (58同城).,high,general knowledge
+北京易鑫信息科技有限公司,海淀区,优卡大模型；智鑫多维,Yixin,Finance & insurance,Online auto-finance platform.,high,general knowledge
+美卓软件设计（北京）有限公司,海淀区,小米端侧文本；小米澎湃图像,(Xiaomi affiliate),"Devices, chips & robotics",Xiaomi-affiliated software company; files Xiaomi's on-device text and image models.,medium,general knowledge
+北京开普云信息科技有限公司,海淀区,开悟；开悟文生图,Kaipuyun,Government & public services,Software provider for government websites and content management.,medium,general knowledge
+应急管理部大数据中心,东城区,久安-知言；久安-知图,"Big Data Center, Ministry of Emergency Management",Government & public services,Big-data center of China's Ministry of Emergency Management.,high,general knowledge
+北京人形机器人创新中心有限公司,通州区,天鹕；我悟,Beijing Humanoid Robot Innovation Center,"Devices, chips & robotics",State-backed humanoid-robot center in Beijing E-Town; developer of the Tiangong robot.,high,general knowledge
+北京日报社,东城区,京报写作；京报校助,Beijing Daily,Media & publishing,Official newspaper group of the Beijing municipal Party committee.,high,general knowledge
+中国铁塔股份有限公司,海淀区,擎天数智；擎天运维,China Tower,Telecom,State-owned telecom tower and infrastructure company.,high,general knowledge
+北京华晟经世信息技术股份有限公司,通州区,CtGpt；ItGpt,,Education,"ICT education and training company founded in 2004 (scope: teaching equipment, software, education consulting). The registered entity reports 0 insured employees but 175 branch offices (2025 annual report).",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京抖音信息服务有限公司,朝阳区,云雀大模型,Douyin (ByteDance),Consumer internet,ByteDance's Douyin entity; files the Skylark (云雀) LLM.,high,general knowledge
+北京百川智能科技有限公司,海淀区,百应,Baichuan AI,Foundation models,LLM startup founded by Sogou founder Wang Xiaochuan.,high,general knowledge
+中国科学院自动化研究所,海淀区,紫东太初大模型开放平台,"Institute of Automation, CAS",Research institutes & universities,"Institute of Automation, Chinese Academy of Sciences; developer of the Zidong Taichu (紫东太初) multimodal model.",high,general knowledge
+出门问问信息科技有限公司,东城区,序列猴子,Mobvoi,Foundation models,Speech and voice-AI company; developer of the Sequence Monkey (序列猴子) LLM.,high,general knowledge
+北京月之暗面科技有限公司,海淀区,Moonshot,Moonshot AI,Foundation models,LLM startup behind the Kimi chatbot.,high,general knowledge
+北京金山办公软件股份有限公司,海淀区,WPSAI,Kingsoft Office,Enterprise software & cloud,Maker of the WPS office suite; files WPS AI.,high,general knowledge
+北京奇虎科技有限公司,朝阳区,奇元大模型,Qihoo 360,Cybersecurity,Internet security and search company.,high,general knowledge
+北京三快科技有限公司,通州区,美团大模型“通慧”,Meituan,Consumer internet,Meituan entity (food delivery and local services); files Meituan's Tonghui (通慧) model.,high,general knowledge
+北京网易有道计算机系统有限公司,海淀区,子曰,NetEase Youdao,Education,NetEase's education-technology unit; developer of the Ziyue (子曰) education model.,high,general knowledge
+北京世纪好未来教育科技有限公司,海淀区,好未来MathGPT大模型,TAL Education,Education,K-12 education company; developer of MathGPT.,high,general knowledge
+北京智者天下科技有限公司,海淀区,知海图AI,Zhihu,Consumer internet,Question-and-answer platform.,high,general knowledge
+京东科技信息技术有限公司,通州区,言犀,JD Technology,Enterprise software & cloud,JD.com's technology arm; files the Yanxi (言犀) model.,high,general knowledge
+北京中科闻歌科技股份有限公司,海淀区,雅意大模型,Wenge,Enterprise software & cloud,CAS-affiliated data-intelligence company; developer of the YAYI (雅意) model.,medium,general knowledge
+北京深言科技有限责任公司,海淀区,语鲸大模型,DeepLang,Foundation models,Tsinghua-linked NLP startup; files a reading-and-writing assistant (语鲸).,medium,general knowledge
+北京澜舟科技有限公司,海淀区,孟子GPT,Langboat,Foundation models,NLP startup incubated by Sinovation Ventures; developer of the Mengzi (孟子) models.,high,general knowledge
+北京聆心智能科技有限公司,海淀区,CharacterGLM,Lingxin AI,Consumer internet,Tsinghua-linked startup building character and companion chatbots (CharacterGLM).,medium,general knowledge
+云知声智能科技股份有限公司,海淀区,云知声山海认知大模型,Unisound,Enterprise software & cloud,Speech-recognition and AI company; developer of the Shanhai (山海) model.,high,general knowledge
+北京红棉小冰科技有限公司,海淀区,小冰大模型,Xiaoice,Consumer internet,AI companion and virtual-human company spun off from Microsoft.,high,general knowledge
+北京第四范式科技有限公司,海淀区,式说大模型,4Paradigm,Enterprise software & cloud,Enterprise AI platform company.,high,general knowledge
+北京零一万物科技有限公司,海淀区,零一万物大模型,01.AI,Foundation models,LLM startup founded by Kai-Fu Lee; developer of the Yi models.,high,general knowledge
+北京值得买科技股份有限公司,丰台区,什么值得买App“AI问答机器人”新功能,SMZDM,Consumer internet,Shopping-recommendation platform (什么值得买).,high,general knowledge
+北京淘友天下科技发展有限公司,海淀区,脉脉APP智能问答功能,Maimai,Consumer internet,Professional social-networking app.,high,general knowledge
+北京华品博睿网络技术有限公司,朝阳区,南北阁,BOSS Zhipin,Consumer internet,"Operator of BOSS Zhipin, an online recruitment app; developer of the Nanbeige (南北阁) model.",high,general knowledge
+北京创思远达科技有限公司,海淀区,Rubik魔方大模型,(ThunderSoft affiliate),Enterprise software & cloud,"Files Rubik (魔方), the LLM of ThunderSoft (中科创达), an operating-system software company for phones, cars and IoT devices.",medium,TMTPost (https://www.tmtpost.com/6540148.html) on ThunderSoft's Rubik model; affiliation inferred from the model name - check
+北京步刻科技有限公司,海淀区,微步情报智脑,(ThreatBook affiliate),Cybersecurity,"Affiliate of ThreatBook (微步在线), a threat-intelligence company.",medium,general knowledge
+新壹（北京）科技有限公司,朝阳区,新壹视频大模型,Xinyi Technology,"Video, image & 3D generation",AI video company from the team behind the Miaopai app; runs the Miaochuang (秒创) video-creation and digital-human platform.,high,Donews/Sina 2023-09-01 (https://www.donews.com/news/detail/4/3675362.html); pedaily (https://news.pedaily.cn/20230725/63878.shtml)
+识因智能科技有限公司,石景山区,一叶轻舟大语言模型（Skiff-LLMs）,Shiyin Intelligence (识因智能),Enterprise software & cloud,Enterprise LLM developer (Skiff / 一叶轻舟); its first funding round in 2024 was led by a Shijingshan district government fund.,high,Aliyun startup news / pedaily 2024-12-04 (https://startup.aliyun.com/info/1090157.html)
+掌阅科技股份有限公司,朝阳区,阅爱聊小程序,iReader,Media & publishing,Digital reading platform.,high,general knowledge
+联想（北京）有限公司,海淀区,天禧大模型,Lenovo,"Devices, chips & robotics",PC maker; files Lenovo's Tianxi (天禧) personal AI.,high,general knowledge
+汉王科技股份有限公司,海淀区,天地大模型,Hanwang,"Devices, chips & robotics","Handwriting-recognition, OCR and e-reader maker.",high,general knowledge
+好课帮助教育科技（北京）有限公司,海淀区,“柠咖相机”产品,Haoke Bangzhu (好课帮),Consumer internet,"Maker of the 柠咖相机 (Ningka Camera) app, which generates AI portrait photos from selfies.",high,App Store (https://apps.apple.com/us/app/id6461418993?l=en-us)
+北京印象笔记科技有限公司,朝阳区,印象大语言模型,Yinxiang Biji (Evernote China),Enterprise software & cloud,"Evernote's China spin-off, a note-taking app.",high,general knowledge
+北京生数科技有限公司,海淀区,UniDiffuser多模态大模型,Shengshu,"Video, image & 3D generation",Tsinghua-linked startup; developer of the Vidu video-generation model.,high,general knowledge
+北京奇点星宇科技有限公司,海淀区,片羽图像生成大模型,,,,,
+滴滴出行（北京）网络平台技术有限公司,海淀区,滴滴出行大模型,DiDi,Automotive & mobility,Ride-hailing platform.,high,general knowledge
+北京思谋智能科技有限公司,大兴区,思想天璞模型,SmartMore,"Industry, energy & construction",Industrial machine-vision company.,medium,general knowledge
+华策影视（北京）有限公司,朝阳区,“有风”大模型,Huace Film & TV,Media & publishing,Film and TV production company.,high,general knowledge
+北京猿力科技有限公司,朝阳区,看云数学大模型,Yuanfudao,Education,"Operating company of Yuanfudao (猿辅导), an online tutoring company.",high,general knowledge
+中文在线集团股份有限公司,东城区,中文逍遥,COL Group,Media & publishing,Online literature and digital publishing company.,high,general knowledge
+同方知网数字出版技术股份有限公司,海淀区,中华知识大模型,CNKI,Media & publishing,"Operator of CNKI, China's largest academic database.",high,general knowledge
+北京猎户星空科技有限公司,朝阳区,猎户星空大模型,OrionStar,"Devices, chips & robotics",Service-robot and AI company backed by Cheetah Mobile.,high,general knowledge
+麒麟合盛网络技术股份有限公司,朝阳区,APUS大模型,APUS,Consumer internet,Mobile app developer.,medium,general knowledge
+北京深度求索人工智能基础技术研究有限公司,海淀区,求索对话DeepSeekChat,DeepSeek,Foundation models,LLM developer backed by the quantitative fund High-Flyer; maker of the DeepSeek models.,high,general knowledge
+海尔优家智能科技（北京）有限公司,西城区,HaierHomeGPT,Haier U+,"Devices, chips & robotics",Haier's smart-home platform.,high,general knowledge
+北京力拓飞远科技有限公司,海淀区,心元大模型,Xinyan Group (心言集团),Consumer internet,Operator of the 测测 (Cece) app; its 心元 model targets emotional-support and companionship services.,high,mydrivers 2024-06-26 (https://news.mydrivers.com/1/988/988053.htm); PingWest (https://www.pingwest.com/a/298838)
+北京右脑科技有限公司,海淀区,Vega大模型,RightBrain AI (右脑科技),"Video, image & 3D generation","AIGC startup founded in 2022 by Peking University alumni; runs VegaAI, an image-generation and style-customization platform.",high,mydrivers 2023-06 (https://news.mydrivers.com/1/914/914440.htm); Donews (https://www.donews.com/news/detail/8/3535846.html)
+高德软件有限公司,昌平区,高德千寻大模型,AutoNavi (Amap),Automotive & mobility,Alibaba's map and navigation service (高德地图).,high,general knowledge
+中关村科学城城市大脑股份有限公司,海淀区,如如大模型,Zhongguancun Science City Urban Brain,Government & public services,Haidian district state-owned smart-city company.,medium,general knowledge
+北京微梦创科网络技术有限公司,朝阳区,知微大模型,Weibo,Consumer internet,"Operating company of Weibo, a microblogging platform.",high,general knowledge
+摩尔线程智能科技（北京）有限责任公司,朝阳区,摩笔,Moore Threads,"Devices, chips & robotics",GPU chip designer.,high,general knowledge
+北京北大软件工程股份有限公司,海淀区,北软大模型,PKU Software,Government & public services,Peking University-affiliated software company serving government agencies.,medium,general knowledge
+拓尔思信息技术股份有限公司,海淀区,拓天大模型,TRS,Enterprise software & cloud,"Search, content-management and data-analytics software for government and media.",high,general knowledge
+北京声智科技有限公司,海淀区,壹元大模型,SoundAI,Enterprise software & cloud,Voice and acoustic AI company.,high,general knowledge
+北京九章云极科技有限公司,海淀区,“九章元识”大模型,DataCanvas,Enterprise software & cloud,AI infrastructure and data-science platform provider.,high,general knowledge
+北京智境云创科技有限公司,朝阳区,智者千问大语言模型,,,,,
+北京旷视科技有限公司,海淀区,旷视太乙,Megvii,Enterprise software & cloud,Computer-vision company (Face++).,high,general knowledge
+人民中科（北京）智能技术有限公司,海淀区,白泽,People Zhongke,Media & publishing,Joint venture of People's Daily and the CAS Institute of Automation.,medium,general knowledge
+天融信网络安全技术有限公司,海淀区,天问,Topsec,Cybersecurity,Cybersecurity company.,high,general knowledge
+量子数科科技有限公司,朝阳区,量星问,,,,,
+北京一平方科技有限公司,海淀区,师者AI,,,,,
+小哆智能科技（北京）有限公司,海淀区,小哆睿问,,,,,
+人民法院音像出版社,东城区,法信法律基座,People's Court Press,Legal & justice,Publisher under the Supreme People's Court; runs the Faxin (法信) legal database.,high,general knowledge
+北京智谱领航科技有限公司,海淀区,清影AI,(Zhipu AI affiliate),"Video, image & 3D generation",Zhipu AI affiliate; files the Qingying (清影) video-generation service.,high,general knowledge
+北京中科软科技有限公司,海淀区,中科文澜,Sinosoft,Enterprise software & cloud,CAS-affiliated software company serving insurance and government clients.,medium,general knowledge
+北京世纪超星信息技术发展有限责任公司,海淀区,汇雅,Chaoxing,Education,Digital-library and online-learning platform (超星).,high,general knowledge
+北京尚睿通教育科技股份有限公司,朝阳区,睿云,SRT Education (尚睿通),Education,K-12 education company running teacher-training and teaching-research platforms such as 中国教师研修网.,high,36kr pitchhub (https://pitchhub.36kr.com/project/2073748088455424)
+好心情健康产业集团有限公司,海淀区,好心情AI陪伴,Good Mood,Health & life sciences,Online mental-health platform.,medium,general knowledge
+北京哇嘶嗒科技有限公司,海淀区,Tripo3D,VAST,"Video, image & 3D generation","Startup behind Tripo, a 3D-model generation tool.",high,general knowledge
+中工互联（北京）科技集团有限公司,昌平区,智工,Zhonggong Hulian (中工互联),"Industry, energy & construction",Industrial-AI company; develops the Zhigong (智工) industrial LLM and agent platform for factories.,high,Sina 2026-07-03 (https://news.sina.cn/sx/2026-07-03/detail-inifpkau5609475.d.html)
+北京青阳智维科技有限公司,海淀区,豆包视频生成,(ByteDance affiliate),"Video, image & 3D generation",ByteDance-affiliated entity; files Doubao video generation.,medium,general knowledge
+北京颜选科技有限公司,海淀区,豆包音乐,(ByteDance affiliate),"Video, image & 3D generation",ByteDance-affiliated entity; files Doubao music generation.,medium,general knowledge
+北京昆仑万维科技股份有限公司,东城区,天工音乐,Kunlun Tech,Consumer internet,Kunlun Tech entity; files Skywork (天工) music generation.,high,general knowledge
+北京泽塔算力科技有限公司,石景山区,知绘,,,,,
+北京滴普科技有限公司,朝阳区,Deepexi,Deepexi,Enterprise software & cloud,Enterprise data and AI platform provider.,high,general knowledge
+观薇智能科技（北京）有限公司,怀柔区,玄黄,,,,,
+北京车之家信息技术有限公司,海淀区,仓颉,Autohome,Automotive & mobility,Online car information platform (汽车之家).,high,general knowledge
+北京百车宝科技有限公司,海淀区,AutoMasterGPT,BaiCheBao (百车宝),Automotive & mobility,"Operator of 汽车大师 (Auto Master), a car-repair Q&A platform linking drivers with mechanics.",high,App Store (https://apps.apple.com/cn/app/id953918366)
+北京硅心科技有限公司,海淀区,aiXcoder,aiXcoder,Enterprise software & cloud,Peking University spin-off developing AI code-generation tools.,high,general knowledge
+北京箭厂科技有限公司,朝阳区,Blink,Jianchang Technology (箭厂科技),Consumer internet,"Maker of Blink, a consumer app for AI photo filters and avatars.",high,App Store developer page (https://apps.apple.com/at/app/blink-%E7%85%A7%E7%89%87%E8%A7%86%E9%A2%91%E7%89%B9%E6%95%88/id6451411192)
+百融至信（北京）科技有限公司,石景山区,BR-LLM,Bairong,Finance & insurance,AI and data services for financial institutions.,high,general knowledge
+宜人珩晟科技发展（北京）有限公司,朝阳区,智语,(Yiren Digital affiliate),Finance & insurance,Fintech subsidiary of Yiren Digital.,medium,general knowledge
+司天九共享网络科技集团有限公司,朝阳区,天星穹,,,,,
+天云融创数据科技（北京）有限公司,海淀区,Elpis,Beagledata (天云数据),Enterprise software & cloud,Distributed-database and AI-platform provider; its Elpis LLM targets government and enterprise users.,high,36kr pitchhub (https://pitchhub.36kr.com/project/1818744462168197); datayuan (https://datayuan.substack.com/p/aielpis)
+北京心影随形科技有限公司,海淀区,心影,LynkSoul (心影随形),Consumer internet,"AI-companion startup founded in 2023 by a former Bilibili vice president; makes Doudou (逗逗), an AI gaming companion.",high,36kr 2025-10-31 (https://www.36kr.com/p/3531920566574212); woshipm (https://www.woshipm.com/ai/6396494.html)
+北京水滴科技集团有限公司,朝阳区,水滴水守,Waterdrop,Finance & insurance,Health-insurance and medical-crowdfunding platform.,high,general knowledge
+北京学大信息技术集团有限公司,朝阳区,星图,Xueda Education,Education,Tutoring and education services company.,high,general knowledge
+北京麦伽智能科技有限公司,海淀区,LegalOne一律,Maijia Intelligence (麦伽智能),Legal & justice,Legal-AI company; files the LegalOne (一律) legal model.,medium,model name only. NOTE: Tsinghua released a legal model named LegalOne-R1 in Jan 2026 (https://www.tsinghua.edu.cn/info/1175/124154.htm); link to this firm unconfirmed - check
+北京新橙科技有限公司,朝阳区,AlphaGPT,iCourt,Legal & justice,"Developer of Alpha, a legal research and practice platform.",medium,general knowledge
+北京华宇元典信息服务有限公司,海淀区,华宇万象,(Thunisoft affiliate),Legal & justice,"Legal-information subsidiary of Thunisoft, a court-software company.",medium,general knowledge
+人民网股份有限公司,朝阳区,人民智媒,People.cn,Media & publishing,Online arm of People's Daily.,high,general knowledge
+奇安信科技集团股份有限公司,西城区,奇安信安全,QAX,Cybersecurity,Cybersecurity company.,high,general knowledge
+北京思特奇信息技术股份有限公司,海淀区,易问•九思,Si-tech,Telecom,Billing and business software for telecom operators.,medium,general knowledge
+北京广监云科技有限公司,海淀区,大羽安全应急,,,,,
+北京竞业达数码科技股份有限公司,门头沟区,星空教育,Jingyeda,Education,Exam-monitoring and campus IT systems provider.,medium,general knowledge
+北京中科金得助智能科技有限公司,通州区,得助智能,Zhongguancun Kejin,Enterprise software & cloud,Enterprise AI company (中关村科金); conversational-AI and customer-service platforms.,medium,general knowledge
+北京深知智新科技有限公司,海淀区,深知知识,,,,,
+中国司法大数据研究院有限公司,石景山区,法研万法,China Judicial Big Data Institute,Legal & justice,Big-data institute affiliated with the Supreme People's Court.,high,general knowledge
+北京比格魔豆人工智能科技有限公司,通州区,比格魔豆,,Travel & consumer services,"Founded 2024; 1 insured employee (2025 annual report). Scope pairs AI software development with pet services and pet-supply sales. Registered at Kegu 1st St. No. 8 (unit 701-2), next to Moshu World.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京蚌壳智能科技有限公司,海淀区,Shell,Bangke Intelligence (蚌壳智能),Foundation models,Develops the Shell and CodeShell open models with Peking University's Knowledge Computing Lab.,high,Hugging Face (https://huggingface.co/WisdomShell/Shell-7B)
+中国气象局公共气象服务中心,海淀区,风和,"Public Meteorological Service Center, CMA",Government & public services,Public weather-service center of the China Meteorological Administration.,high,general knowledge
+高等教育出版社有限公司,西城区,龙凤教育文化,Higher Education Press,Media & publishing,State-owned publisher of university textbooks.,high,general knowledge
+中车工业研究院有限公司,丰台区,中车斫轮,CRRC Industrial Research Institute,"Industry, energy & construction","Research institute of CRRC, China's state-owned rail-equipment maker.",high,general knowledge
+中视天合信息科技有限公司,海淀区,天合,,,,,
+北京邮电大学,海淀区,比特Byte,Beijing University of Posts and Telecommunications,Research institutes & universities,University specializing in telecommunications and computing.,high,general knowledge
+天翼云科技有限公司,海淀区,息壤慧政,China Telecom eSurfing Cloud,Telecom,China Telecom's cloud company; files a government-services model.,high,general knowledge
+中科数字出版传媒有限公司,丰台区,远至,(Science Press digital arm),Media & publishing,"Digital-publishing subsidiary of China Science Publishing & Media (Science Press), which is controlled by the Chinese Academy of Sciences.",high,China Science Publishing & Media 2025 annual report lists 中科数媒 as a subsidiary (https://pdf.dfcfw.com/pdf/H2_AN202604281821674715_1.pdf)
+北京万方数据股份有限公司,海淀区,数源,Wanfang Data,Media & publishing,Academic database provider.,high,general knowledge
+北京神州绿盟科技有限公司,海淀区,绿盟风云卫,NSFOCUS,Cybersecurity,Cybersecurity company.,high,general knowledge
+北京爱诗科技有限公司,通州区,爱诗多模态,AISHI,"Video, image & 3D generation","Developer of PixVerse, an AI video-generation app.",high,general knowledge
+数贸科技（北京）有限公司,海淀区,飞天,,,,,
+北京基智科技有限公司,大兴区,文曲星,,Media & publishing,"Founded 2014; 33 insured employees, plus 12 at branches (2025 annual report). Broad scope: software, advertising, events, live-streaming services and car sales. Registered in the Daxing Economic Development Zone (Huangcun), outside E-Town.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+红杉天枰科技集团有限公司,丰台区,LibraAI水务,,,,,
+小米汽车科技有限公司,海淀区,小米多端融合,Xiaomi Auto,Automotive & mobility,Xiaomi's electric-vehicle company.,high,general knowledge
+北京中数睿智科技有限公司,海淀区,语思,Zhongshu Ruizhi (中数睿智),Enterprise software & cloud,"Builds enterprise AI-agent operating systems for power, oil and aerospace companies; founded in 2020 by a Tsinghua PhD.",high,21st Century Business Herald 2026-04-27 (https://m.sfccn.com/2026/4-27/3NMDE1MjVfMjEzNTc3NA.html); pedaily (https://news.pedaily.cn/202608/568010.shtml)
+北京灵智之光人工智能技术有限公司,丰台区,灵智,,,,,
+梅赛德斯-奔驰（中国）汽车销售有限公司,朝阳区,奔驰虚拟助手,Mercedes-Benz China,Automotive & mobility,Mercedes-Benz's China sales company; files an in-car virtual assistant.,high,general knowledge
+中国农业大学,海淀区,神农,China Agricultural University,Research institutes & universities,Agricultural university; files the Shennong (神农) agriculture model.,high,general knowledge
+中国科学院软件研究所,海淀区,朱雀,"Institute of Software, CAS",Research institutes & universities,"Institute of Software, Chinese Academy of Sciences.",high,general knowledge
+三六零数字安全科技集团有限公司,朝阳区,360安全,360 Digital Security,Cybersecurity,360's enterprise cybersecurity group.,high,general knowledge
+北京智慧星光信息技术股份有限公司,海淀区,星光决策智能,,,,,
+中科天玑数据科技股份有限公司,海淀区,社会认知,GoLaxy (中科天玑),Enterprise software & cloud,Big-data and public-opinion analytics company spun out of the CAS Institute of Computing Technology; Sugon is a major shareholder.,high,36kr pitchhub (https://pitchhub.36kr.com/project/1817539177695113)
+北京中科凡语科技有限公司,海淀区,飞语,(CAS-linked translation firm),Enterprise software & cloud,Machine-translation company linked to the Chinese Academy of Sciences.,medium,general knowledge
+北京中科汇联科技股份有限公司,海淀区,慧政,Zhongke Huilian (中科汇联),Enterprise software & cloud,"Content-management and chatbot software for government, finance and enterprise clients.",high,36kr pitchhub (https://pitchhub.36kr.com/project/1818814009299079)
+北京陌陌科技有限公司,朝阳区,陌陌社交对话,Momo,Consumer internet,Social and dating app.,high,general knowledge
+北京水木分子生物科技有限公司,海淀区,水木分子ChatDDFM,(Tsinghua-linked biotech AI),Health & life sciences,"Biomedical AI startup; developer of ChatDD, a drug-discovery model.",medium,general knowledge
+北京信联数安科技有限公司,通州区,小联协议AI,,Enterprise software & cloud,"Software and IT-services firm founded in 2009; 81 insured employees, plus 22 at branches (2025 annual report). Registered at Kegu 1st St. No. 10 (unit 605B), next to Moshu World.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+新质数（北京）数据有限公司,海淀区,新质数IPT,,,,,
+北京兴云数科技术有限公司,通州区,星云企业NLP,,Enterprise software & cloud,"Founded 2024. The registered entity reports 0 insured employees while its branches report 920 (2025 annual report): its staff work through branch offices, not at the registered address. Scope: software, IoT, AI and data services. Registered at Kegu 1st St. No. 10, next to Moshu World.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京邻可科技有限公司,朝阳区,伊人,,,,,
+北京奇迹智慧科技有限公司,大兴区,奇旅自在行,,Travel & consumer services,"Founded 2017; 1 insured employee (2025 annual report). Files a travel-assistant model; scope covers AI software, design, marketing and consulting. Registered on Ronghua South Rd., with a mailing address on Boxing 9th Rd. (both in E-Town).",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+启元实验室,海淀区,九格,Qiyuan Lab,Research institutes & universities,State-backed research laboratory in Beijing.,medium,general knowledge
+北京市农林科学院信息技术研究中心,海淀区,奇稷,"Information Technology Research Center, BAAFS",Research institutes & universities,Agricultural IT research center of the Beijing Academy of Agriculture and Forestry Sciences.,high,general knowledge
+京东方科技集团股份有限公司,大兴区,蓝鲸,BOE,"Devices, chips & robotics",Display-panel maker.,high,general knowledge
+北京昇腾创新人工智能有限公司,门头沟区,格智筛,Beijing Ascend Innovation AI (昇腾创新),Government & public services,Mentougou district state-owned company that runs a domestic AI computing cluster and builds model applications.,high,NCSTI 2026-03-04 (https://www.ncsti.gov.cn/kjdt/yqdy/yqdt/202603/t20260304_239760.html)
+北京京西智谷科技有限公司,门头沟区,潭柘智空,Jingxi Zhigu (京西智谷),Government & public services,Operator of Mentougou district's state-backed AI and computing hub; developed the Tanzhe Zhikong (潭柘智空) text-to-video model.,high,Science and Technology Daily 2025-09-26 (https://www.stdaily.com/web/gdxw/2025-09/26/content_408367.html)
+西门子（中国）有限公司,朝阳区,小禹,Siemens China,"Industry, energy & construction",Industrial technology company.,high,general knowledge
+中科视语（北京）科技有限公司,海淀区,视语坤川,Zhongke Shiyu (中科视语),Enterprise software & cloud,Computer-vision and multimodal AI company; also builds models for robots.,medium,china.com 2025-03-19 (https://m.tech.china.com/hea/articles/20250319/202503191649579.html)
+北京深势科技有限公司,海淀区,Uni-SMART,DP Technology,Health & life sciences,AI-for-science company (molecular simulation for drugs and materials).,high,general knowledge
+北京云客数智科技有限公司,朝阳区,云小智,,,,,
+零犀（北京）科技有限公司,昌平区,因果,Lingxi Technology (零犀科技),Enterprise software & cloud,"Builds ""causal AI"" sales agents for insurance, finance, auto and education clients.",high,pedaily 2026-06-26 (https://news.pedaily.cn/20260626/132947.shtml)
+北京国数星环科技有限公司,海淀区,国数,,,,,
+聚北科技（北京）有限公司,通州区,智启文思,,Enterprise software & cloud,"Founded April 2025; 0 insured employees (2025 annual report). Scope is almost entirely AI software and AI platforms. Registered at Kegu 1st St. No. 10 (unit 607C), next to Moshu World.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京圆心惠保科技有限公司,丰台区,惠智,(Yuanxin Technology affiliate),Finance & insurance,Health-insurance services arm of Yuanxin Technology (圆心科技).,medium,general knowledge
+北京粉笔蓝天科技有限公司,朝阳区,粉笔,Fenbi,Education,"Exam-preparation platform, mainly for civil-service exams.",high,general knowledge
+中华全国总工会信息中心,西城区,工会智脑,"Information Center, All-China Federation of Trade Unions",Government & public services,Information center of China's official trade-union federation.,high,general knowledge
+北京高德云图科技有限公司,海淀区,高德云际,(AutoNavi affiliate),Automotive & mobility,"Affiliate of AutoNavi (Amap), Alibaba's map service.",medium,general knowledge
+北京假日阳光环球旅行社有限公司,通州区,阳光智行,,Travel & consumer services,Travel agency.,medium,general knowledge
+中国民航信息网络股份有限公司,顺义区,共翔睿行,TravelSky,Automotive & mobility,State-owned aviation IT provider (airline booking systems).,high,general knowledge
+北京多邻国科技有限公司,朝阳区,与莉莉通话,Duolingo,Education,"Beijing entity of the language-learning app Duolingo; files the ""Video Call with Lily"" feature.",high,general knowledge
+北京光年无限科技有限公司,石景山区,智娃,Turing Robot (光年无限),Consumer internet,"Operator of Turing Robot (图灵机器人), a chatbot and robot operating-system platform founded in 2010.",high,36kr pitchhub (https://pitchhub.36kr.com/project/1678358691378178)
+人民卫生电子音像出版社有限公司,朝阳区,人卫,People's Medical Publishing House (digital),Media & publishing,Digital arm of People's Medical Publishing House.,high,general knowledge
+北京三代科技有限公司,海淀区,GagaAI,Sand.ai,"Video, image & 3D generation","Video-generation startup founded in 2024 by Cao Yue, a co-author of Swin Transformer; makes the Magi-1 and GAGA-1 models.",high,GAGA AI privacy policy names 北京三代科技有限公司 (https://gaga.art/zh/privacy-policy); dealroom (https://dealroom.co/companies/sand-ai/)
+北京春爱科技有限公司,大兴区,春爱视频合成,,"Video, image & 3D generation","Founded 2024; 9 insured employees (2025 annual report). Files a video-synthesis model; scope covers digital content, film production, advertising and AI software. Registered at Rongjing East St. No. 3 (unit 301-332).",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+咪咕文化科技有限公司,西城区,九天文体文旅,MIGU,Media & publishing,China Mobile's digital-content company.,high,general knowledge
+北京启明星辰信息安全技术有限公司,海淀区,泰合安全,Venustech,Cybersecurity,Cybersecurity company.,high,general knowledge
+北京知明而行网络科技有限公司,大兴区,辞源,,Media & publishing,"Founded 2023; 1 insured employee (2025 annual report). Very broad scope (AI software, publications, advertising, teaching aids, events). Registered at a village address in Anding Town, southern Daxing, far from E-Town.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京市科学技术研究院,海淀区,京情,Beijing Academy of Science and Technology,Research institutes & universities,Municipal research academy of the Beijing government.,high,general knowledge
+北京亦庄启慧科技有限公司,通州区,心智教辅,,Education,"Founded November 2025; 2 insured employees (2025 annual report). Files a tutoring model (first filing April 2026). Registered at Kegu 1st St. No. 10 (unit 203-3C), next to Moshu World.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+广联达科技股份有限公司,海淀区,GlodonGPT,Glodon,"Industry, energy & construction",Construction-industry software company.,high,general knowledge
+北京中医药大学,朝阳区,薪火中国药,Beijing University of Chinese Medicine,Research institutes & universities,University of traditional Chinese medicine.,high,general knowledge
+北京和利时系统工程有限公司,大兴区,和行,Hollysys,"Industry, energy & construction",Industrial automation and control-systems company.,high,general knowledge
+中图科信数智技术（北京）有限公司,石景山区,思瓜,,,,,
+北京蚂蚁工场智造科技有限公司,大兴区,蚂蚁智图,(Mymooo / 蚂蚁工场),"Industry, energy & construction","Beijing arm of Shenzhen Mymooo, an industrial-parts platform; E-Town funds invested in it in 2024 to build a Beijing manufacturing center.",medium,36kr 2024-07-18 (https://www.36kr.com/p/2867523994521986)
+华清未央（北京）科技有限公司,海淀区,MLM,,,,,
+北京博清科技有限公司,大兴区,际銮焊接,Boqing Technology,"Devices, chips & robotics",Welding-robot maker.,medium,general knowledge
+北京御华数智科技有限公司,顺义区,御风智审,,,,,
+明合智道（北京）技术有限公司,顺义区,明合智道,,,,,
+北京市自来水集团有限责任公司,西城区,京水客服,Beijing Waterworks Group,Government & public services,Beijing's state-owned water utility.,high,general knowledge
+北京深识科技有限公司,昌平区,深识,,,,,
+北京质子跳动科技有限公司,朝阳区,笔墨,Zhizi Tiaodong (质子跳动),Consumer internet,"Maker of 笔墨写作, an AI writing app for civil servants, students and teachers.",high,App Store (https://apps.apple.com/cn/app/6502633871)
+宝马（中国）汽车贸易有限公司,朝阳区,BMW-AI,BMW China,Automotive & mobility,BMW's China sales company; files an in-car assistant.,high,general knowledge
+国能日新科技股份有限公司,海淀区,旷冥,Sprixin (国能日新),"Industry, energy & construction",Power-forecasting software for wind and solar plants.,medium,general knowledge
+北京易诚互动网络技术股份有限公司,海淀区,易诚融智,Yicheng Interactive (易诚互动),Finance & insurance,"IT solutions provider for banks (mobile, online and open banking).",high,Annual report via Eastmoney (https://pdf.dfcfw.com/pdf/H2_AN202504031650823900_1.pdf)
+北京竞业达数字系统科技有限公司,海淀区,灵鲸招考,(Jingyeda affiliate),Education,Affiliate of Jingyeda (竞业达); files a recruitment-exam assistant.,medium,general knowledge
+中安启成科技有限公司,通州区,启成·工衡,,Enterprise software & cloud,"Founded 2021; 13 insured employees (2025 annual report). Scope centers on AI software, AI platforms, data services and robot R&D. Registered at Kegu 1st St. No. 8 (unit 204-1), next to Moshu World.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京广益集思智能科技有限公司,通州区,广益集思,,Media & publishing,"Founded 2022; 42 insured employees (2025 annual report). Scope mixes AI software with advertising, events, video production and online retail. Registered at Kegu 1st St. No. 8 (unit 501), next to Moshu World.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京首旅慧联科技有限责任公司,朝阳区,盘道多模态,(Beijing Tourism Group affiliate),Travel & consumer services,Digital arm of Beijing Tourism Group (首旅集团).,medium,general knowledge
+北京微芯区块链与边缘计算研究院,海淀区,微芯区块链,Beijing Academy of Blockchain and Edge Computing,Research institutes & universities,Municipal research institute for blockchain and edge computing.,high,general knowledge
+北京飞渡科技股份有限公司,大兴区,峥嵘,Feidu Technology (飞渡科技),"Industry, energy & construction","Digital-twin platform company; its Zhengrong (峥嵘) model is an industrial ""spatial intelligence"" model.",high,36kr pitchhub (https://pitchhub.36kr.com/project/1679819578708745); NCSTI 2026-07-07 (https://www.ncsti.gov.cn/kjdt/yqdy/yqdt/202607/t20260707_250901.html). Registered address confirmed in the business registry on 2026-12-07 (大兴区盛坊路5号院6号楼); coordinates moved from Haidian to Daxing.
+北方大贤风电科技（北京）有限公司,海淀区,司南,,,,,
+北京图迅丰达信息技术有限公司,大兴区,灵智慧行,,Automotive & mobility,"Founded 2012; 53 insured employees (2025 annual report). In-vehicle devices and IT services. Registered in E-Town (Jingyuan North St.), but its mailing address is the NavInfo (四维图新) Building in Haidian.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京长亭科技有限公司,朝阳区,问津,Chaitin Tech,Cybersecurity,Cybersecurity company.,high,general knowledge
+中科知道（北京）科技有限公司,大兴区,知道科研,,Enterprise software & cloud,Founded 2019; 40 insured employees (2025 annual report). Files a research-assistant model; scope covers AI software and engineering services. Registered in the Daxing Economic Development Zone (Huangcun); mailing address in Fengtai.,medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+水木磐石（北京）信息科技有限公司,通州区,Solid,,Cybersecurity,"Founded November 2024; 1 insured employee (2025 annual report). Scope: security software and devices, public-opinion monitoring, AI software. Registered at Kegu 1st St. No. 10 (unit 305-7A), next to Moshu World.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京万旺科技有限公司,通州区,曜灵工业,,"Industry, energy & construction","Founded 2021; 8 insured employees (2025 annual report). Files an industrial model; scope covers industrial-internet data services and cloud equipment. Registered at Jinghai 5th Rd. No. 1, Building 42 (same building as Zhongyiyun).",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京爱宾果科技有限公司,石景山区,苏格拉底,AIBingo,Education,AI education company selling teaching-assistant robots and AI curricula to schools.,high,Global Sources exhibitor page (https://exhibitions.globalsources.com/exhibitors/hk/beijing-aibingo-technology-co-ltd_2003002391590/)
+依明科技（北京）有限公司,顺义区,PLM,,,,,
+北京师创梦见科技有限公司,大兴区,智维,,Enterprise software & cloud,"Founded December 2025, so the 2025 annual report shows 0 insured employees. Broad scope (AI software, cloud, robots, lab instruments). In November 2026 its registered address was a cluster-registration unit at Yongchang North Rd. No. 9 (used on this map); by December it had changed to Dongshi East 2nd Rd. No. 4.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+中易云（北京）物联网科技集团有限公司,通州区,智爱客,,"Industry, energy & construction","IoT and smart-building firm founded in 2012; 8 insured employees (2025 annual report). Scope runs from building materials and instruments to AI system integration. Registered at Jinghai 5th Rd. No. 1, Building 42.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京瑞宏具身智能机器人科技有限公司,通州区,瑞宏,,"Devices, chips & robotics","Founded 2014; 18 insured employees (2025 annual report). Scope covers robot R&D and sales, software and IT consulting. Registered at Jinghai 4th Rd. No. 139.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京春田知韵科技有限公司,西城区,豆包手机助手,(ByteDance affiliate),"Devices, chips & robotics",ByteDance-affiliated entity; files the Doubao phone assistant.,medium,general knowledge
+水利部信息中心（水利部水文水资源监测预报中心）,西城区,水信息大模型,"Information Center, Ministry of Water Resources",Government & public services,Information and hydrological-forecasting center of the Ministry of Water Resources.,high,general knowledge
+北京航空航天大学,海淀区,基石,Beihang University,Research institutes & universities,University specializing in aeronautics and engineering.,high,general knowledge
+北京龙软科技股份有限公司,海淀区,龙软时空,Longruan Technology,"Industry, energy & construction",GIS and digital-mine software for the coal industry.,medium,general knowledge
+宇曜（北京）科技有限公司,平谷区,MatterSeek,Yuyao Technology (宇曜科技),Health & life sciences,"Developer of MatterSeek, an AI foundation model for new-materials discovery.",high,Hugging Face model card (https://huggingface.co/zhang7583859/yuyaomm); TechNode (https://technode.global/?p=997810)
+中移智捷科技（北京）有限公司,昌平区,中移云智服,(China Mobile affiliate),Telecom,China Mobile affiliate; files a customer-service model.,medium,general knowledge
+北京智唐数据科技有限公司,通州区,工元制造,,"Industry, energy & construction","Founded 2015; 0 insured employees (2025 annual report). Files a manufacturing model; scope covers AI software, robot sales and advertising. Registered at Kegu 1st St. No. 8 (unit 302B), next to Moshu World.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京卡路里科技有限公司,朝阳区,Keepace ai,Keep,Consumer internet,Fitness app.,high,general knowledge
+北京神州光大科技有限公司,通州区,智渊,,Enterprise software & cloud,"IT-services and systems-integration firm founded in 2001; 134 insured employees, plus 14 at branches (2025 annual report). Registered at Kegu 1st St. No. 8, Building 1, next to Moshu World.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+BC教育咨询（北京）有限公司,朝阳区,BC备考平台,,,,,
+工信君阳（北京）科技有限公司,通州区,君阳卫,,Enterprise software & cloud,"Founded 2017; 13 insured employees (2025 annual report). Software development and IT services. Registered at Kegu 1st St. No. 10 (unit 605-7B), next to Moshu World.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京与爱为舞科技有限公司,海淀区,爱学,Yu Ai Wei Wu (与爱为舞),Education,"AI-native education company behind 爱学, an AI tutor that uses digital-human teachers.",high,Xinhua 2026-04-22 (https://www.news.cn/tech/20260422/058c58525dbe481d8d34c77f57f088c0/c.html)
+北京赖耶信息科技有限公司,大兴区,智萃悟启,,Enterprise software & cloud,"Founded 2023; 11 insured employees (2025 annual report). Scope mixes AI software and IT consulting with advertising, events and energy-technology services. Registered on Ronghua South Rd. (unit 514-5).",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+椰青数字科技（北京）有限公司,大兴区,CargoSmart-AI,,Enterprise software & cloud,"Founded 2023; 5 insured employees (2025 annual report). Files a cargo/logistics model; scope: software, blockchain, AI and IoT services. Its registered address is explicitly labeled a cluster registration (集群注册), at Yongchang North Rd. No. 9.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京升鑫网络科技有限公司,通州区,无相AI,Qingteng Cloud Security,Cybersecurity,Operating company of Qingteng Cloud Security (青藤云安全).,medium,general knowledge
+中科嘉速（北京）信息技术有限公司,海淀区,嘉速玄策,,,,,
+北京视界不眠科技有限公司,朝阳区,视界,,,,,
+中联集团教育科技有限公司,西城区,超智人,,,,,
+北京中科江南信息技术股份有限公司,海淀区,元衡,(中科江南),Government & public services,Payment and fiscal-management software for government treasuries.,medium,general knowledge
+北京世航华远科技有限公司,丰台区,世航沧穹,(Shihang Intelligence affiliate),"Devices, chips & robotics","Linked to Shihang Intelligence (世航智能), an underwater-robot maker; files the 沧穹 (CEORION) ocean model.",medium,21st Century Business Herald via 10jqka 2026-10-27 (https://stock.10jqka.com.cn/20261027/c681129462.shtml); affiliation inferred from the model name - check
+北京新智慧游戏科技有限公司,海淀区,GameSkill VLM,,,,,
+华夏宏源（北京）科技有限公司,通州区,宏源知叙,,"Industry, energy & construction","Founded 2011; 13 insured employees (2025 annual report). Systems integration, IoT, environmental engineering and construction. Registered in the National Cybersecurity Industrial Park (Tongzhou), outside E-Town.",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京饼干科技有限公司,朝阳区,AiClothe,,,,,
+北京数解科技有限公司,通州区,解算,,Enterprise software & cloud,"Founded 2022; 10 insured employees (2025 annual report). Scope: data processing, big-data and AI software, market research, plus remote health-management services. Registered at Kegu 1st St. No. 8, Building 1 (unit 2102-1).",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京品阁科技有限公司,通州区,品阁,,Enterprise software & cloud,"Founded 2021; 0 insured employees (2025 annual report). Scope: software, internet-security services, in-vehicle and communications equipment. Registered at Jiachuang Rd. No. 5 (E-Town, Tongzhou side).",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京灵芒智能技术有限公司,通州区,元博,,Enterprise software & cloud,"Founded 2019; 0 insured employees (2025 annual report). Narrow scope: software, electronics and medical-device sales. Registered at Jinghai 5th Rd. No. 3, Building 15 (same building as Huasheng Jingshi).",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+北京佰厘供应链科技有限公司,大兴区,佰厘,,Travel & consumer services,"Supply-chain firm founded November 2025; 2 insured employees (2025 annual report). Scope is mostly warehousing, packaging and wholesale/retail of fresh food, plus IT services. Registered at Ronghua Middle Rd. No. 22 (unit 1002-021).",medium,"Business registry lookup, 2026-12-07 (founding date, registered address, business scope; insured employees from the 2025 annual report). No public company profile found."
+数美万物（北京）网络技术有限公司,海淀区,Hitem3D,Math Magic,"Video, image & 3D generation","Developer of Hitem3D, an AI tool that turns images into high-resolution 3D models.",high,Sina 2025-07-31 (https://finance.sina.cn/tech/2025-07-31/detail-infiiyit2839864.d.html); G2 (https://www.g2.com/sellers/mathmagic)
+北京智衍慧生科技有限公司,海淀区,Naive,(likely NaiveAI),Foundation models,"Files the Naive model; probably NaiveAI, an LLM startup led by Tsinghua associate professor Dai Jifeng.",medium,runtimewire (https://runtimewire.com/article/naiveai-naive-n05-flash-ai-model-development); link between NaiveAI and this registered company inferred from the model name - check
+丰光无限（北京）科技有限公司,丰台区,丰光无限,,,,,
+三星（中国）投资有限公司,朝阳区,盖乐世AI,Samsung China,"Devices, chips & robotics",Samsung's China company; files Galaxy AI.,high,general knowledge

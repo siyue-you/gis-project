@@ -1,0 +1,384 @@
+---
+title: "Mapping China's Generative AI: Where Registered AI Services Cluster, Nationally and in Beijing"
+subtitle: "PPOL 6805: GIS for Spatial Data Science, Final Project"
+authors:
+  - name: Siyue (Sylvia) You
+    affiliation: McCourt School of Public Policy, Georgetown University
+    corresponding: true
+abstract: |
+  Research on the United States finds that AI activity is highly concentrated in a small number of metro areas, and points to research universities, existing tech clusters, and public investment as reasons. This project asks whether these explanations hold in China: where is China's generative AI industry located, and does it cluster around universities, tech parks, or places where local governments actively promote it?
+
+  I measure where the industry is using the public list of generative AI services filed with the Cyberspace Administration of China (CAC), which records the province of each provider. At the national level, I first ask whether the industry simply follows the broader economy. If GDP is the right base rate, each province's share of the 1,096 filings should be close to its share of GDP. Instead, filings are far more concentrated than economic activity: Beijing alone accounts for 27.0% of filings but only 3.7% of GDP, and a Monte Carlo test with 999 simulations rejects the null hypothesis that filings are distributed in proportion to GDP (p = 0.001). Provinces with high filing intensity relative to GDP also cluster together spatially (Moran's I = 0.28, p = 0.009).
+
+  Since economic size alone cannot explain where filings are located, I then turn to Beijing, which has the largest share, to test the other explanations. I geocode all 249 filing organizations in Beijing and analyze them as a point pattern in the six core urban districts, with a larger window that adds four suburban districts as a robustness check. I test first-order hypotheses that filers are denser near universities and AI-related research institutes and near tech parks, comparing models with each covariate alone and with both together, and a second-order hypothesis that filers cluster beyond what these covariates explain. Tech parks are the stronger single predictor, but universities still add substantial explanatory power once parks are accounted for, and some clustering remains after controlling for both. These results hold in both windows.
+
+  In the larger window, the biggest unexplained cluster is in the Yizhuang economic development zone, with 14 filers where the model predicts about one. It sits next to a service station that helps companies prepare their filings, in a zone that gives a one-million-yuan award to qualifying firms that complete a filing and subsidizes their computing and model costs. The timing fits: 8 of the 14 filed after the station opened in April 2026, and the area's share of new Beijing filers rose from 3.2% to 12.5% (exploratory Fisher's exact test, p = 0.010). Together, these patterns suggest that local government promotion may be a third driver of where generative AI filings are located, alongside universities and tech parks.
+keywords: [generative AI, China, Beijing, point pattern analysis, place-based policy]
+bibliography: GIS_Manuscript.bib
+csl: chicago-17-no-url.csl
+title-block-banner: "#0d366b"
+title-block-banner-color: "white"
+---
+
+```{r}
+#| label: setup
+#| output: false
+# Packages: sf, spatstat, knitr (plus leaflet, htmlwidgets, htmltools for the interactive maps)
+suppressPackageStartupMessages({
+  library(sf); library(spatstat); library(knitr)
+})
+
+# Steps 4-6 each run 999 Monte Carlo simulations (about 20 minutes per step).
+# This document reads their saved results instead of re-running them;
+# the full code for each step is shown (folded) in the sections below.
+o4 <- readRDS("results/step4_objects.rds")   # core six districts, universities only
+o5 <- readRDS("results/step5_objects.rds")   # core six districts, universities + parks
+o6 <- readRDS("results/step6_objects.rds")   # core six + four near-suburban districts
+
+units <- read.csv("data/beijing_units_final.csv", fileEncoding = "UTF-8-BOM")
+fmt_p <- function(p) if (p < 0.001) "< 0.001" else sprintf("= %.3f", p)
+```
+
+# Introduction
+
+In August 2023, China began requiring providers of public-facing generative AI services to file their models with the Cyberspace Administration of China (CAC). The published filing lists are strikingly uneven. Of the 1,096 filings across China's 31 mainland provinces through August 2026, Beijing alone accounts for 27.0%, although it produces only 3.7% of national GDP and holds 1.6% of the population. This project asks where China's generative AI industry is located and why it clusters where it does. I consider three explanations: proximity to universities, proximity to tech parks, and promotion by local governments.
+
+I answer this question at two scales. Nationally, I test whether filings simply follow the economy, using each province's share of GDP as the benchmark. They do not. The top five provinces hold 80.3% of filings but only 35.3% of GDP, and a Monte Carlo test that allocates filings in proportion to GDP rejects that benchmark (p = 0.001).
+
+Since economic size alone cannot explain the pattern, I turn to Beijing to test the three explanations against each other. Beijing hosts more of China's leading AI firms than any other province^[According to the *China New Generation Artificial Intelligence Technology Industry Development Report 2023*, Beijing is home to 28.09% of China's roughly 2,200 backbone AI firms, the largest share of any province (as reported by *Beijing News*, January 2024).] and has a dense mix of universities, research institutes, and tech parks. I geocode all 249 organizations in Beijing that hold at least one filing and analyze their locations as a spatial point pattern. Distance to tech parks is the stronger single predictor of where filers locate, but universities retain substantial independent explanatory power, and filers still cluster beyond what both distances explain.
+
+The largest unexplained cluster points to the third explanation. It sits in the Beijing Economic-Technological Development Area (Yizhuang), next to a service station that helps firms prepare their filings, and its share of new Beijing filers rose after the station opened. If local rewards shape where filings are registered, filing counts are a less direct measure of AI capability than they appear. For policy, this has two implications. Rankings that compare regions by their filings should account for local incentives and for where firms actually operate. And local governments that reward filings may change where firms register without building new capability, so the number of filings a policy attracts is a poor test of whether it works.
+
+# Literature Review
+
+New technologies tend to be developed in a few places. The most economically impactful ones are more geographically concentrated than patenting as a whole [@kalyani_diffusion_2025]. AI follows this pattern. In the United States, the San Francisco Bay Area and a small group of early-adopter metro areas dominate the emerging AI economy [@muro_geography_2021], and a 2025 update finds a "winner-take-most" pattern in which about 30 metro areas hold outsized shares [@muro_mapping_2025]. So does China. @qian_landscape_2026 analyzes more than 6,000 generative AI and deep synthesis filing records and finds that the top five provinces account for more than 80% of filings, and provincial panel data show a persistent core–periphery structure in AI innovation [@chen_spatial_2026], although its concentration declined over 2011–2020 [@sun_spatiotemporal_2024].
+
+But concentrated relative to what? One benchmark is chance: @ellison_concentration_1997 ask whether an industry is more concentrated than it would be if firms chose locations by throwing darts at a map. Another is production: @audretsch_rd_1996 show that industries that rely more on knowledge spillovers concentrate their innovation more than their production.
+
+Audretsch and Feldman attribute this extra concentration to knowledge spillovers, and the most studied source of such spillovers is universities. Academic research spills over into nearby corporate patenting and draws industrial R&D to the same area [@jaffe_real_1989], and these spillovers strengthen with geographic proximity [@hausman_university_2022]. The channel runs through people as much as ideas: U.S. biotechnology firms were founded where star scientists worked [@zucker_intellectual_1998].
+
+The pull of universities has limits, however. Using runner-up sites as counterfactuals, @andrews_institutions_2023 finds that establishing a college raises local patenting substantially. But establishing other kinds of institutions has a similar effect, because the main reason patenting rises is that the new institution brings more people to the area. Studies of China find the same local effect. Industrial firms near universities run by the Ministry of Education have higher total factor productivity [@zhou_university_2017], and listed firms patent more when their city has more universities, with the effect weakening with distance [@li_university_2020]. But China's industry–university–research partnerships link universities directly to firms, so spillovers are not only local: they also travel across regions through these networks [@ma_innovation_2016]. Generative AI adds another complication. Industry now controls the key inputs to frontier AI research (compute, data, and researchers) and produces nearly all of the largest models [@ahmed_industry_2023]. Whether the university-centered clustering of earlier industries carries over to AI therefore remains to be tested.
+
+Another factor is place-based policy, whose effects differ across countries. In the United States, the evidence is weak: large firm-specific subsidies from state and local governments show little evidence of spillovers and no effect on county-level growth [@slattery_incentives_2020]. Incentives attract the subsidized firm but do not build a cluster around it. In China, by contrast, place-based policy has been a major force in shaping where economic activity locates. Industrial parks set up by local officials generate localized spillovers that can create new urban subcenters [@zheng_edge_2017]. Economic zones increase capital investment, employment, output, productivity, and the number of firms, with new entrants driving most of the gain [@lu_place_2019], and national high-tech zones raise local innovation and entrepreneurship [@tian_place_2022]. Chinese local governments also target AI directly. Officials' chances of promotion rise with economic performance [@li_political_2005], so they compete on visible indicators of growth, and dozens of city and district governments now pay one-off cash rewards for each generative AI filing. @qian_landscape_2026 argues that filing counts partly reflect this fiscal competition and firms' "geographic arbitrage." There is therefore good reason to expect policy to be an important factor in where China's AI industry clusters.
+
+In China, existing studies have shown that AI activity is concentrated in a few provinces, that firms benefit from proximity to universities, and that place-based policy shapes where economic activity locates. Below the provincial level, @qin_ai_2022 apply kernel density estimation, spatial autocorrelation, and geographic detectors to AI firms in the Yangtze River Delta and find that related industries, scientific personnel, and innovative capacity are the core factors behind their distribution. In Beijing, @zhang_dbscan_2024 apply an improved DBSCAN algorithm to AI firms' registered addresses and identify clusters in Zhongguancun, Shangdi–Xi'erqi, Wudaokou, Wangjing, Guomao, and Yizhuang. However, these studies either describe clusters or relate them to city-level factors. None has tested, firm by firm within a city, whether AI clusters are explained by proximity to universities or tech parks. This project tests these explanations, using the locations of Beijing's generative AI filers.
+
+These explanations lead to testable expectations. Nationally, if AI concentrates for reasons beyond economic size, generative AI filings should be more concentrated across provinces than GDP. I test this by comparing the observed provincial shares with simulated distributions that allocate filings in proportion to GDP. I then turn to Beijing, where universities and tech parks are first-order explanations: they predict that the intensity of filers declines with distance from universities (H1a) and from tech parks (H1b). Whether filers also cluster around one another is a second-order question. Because industry now holds the key inputs to AI research, I expect filers to remain clustered even after both distances are accounted for (H2). I fit point-process models with the two distances as covariates, separately and together, to compare the two explanations, and test for clustering beyond what the models predict against 999 simulated patterns. Finally, I examine whether any clustering that the two distances leave unexplained can be linked to local policy.
+
+# Methodology
+
+## Data
+
+**Filing lists.** Under the *Interim Measures for the Management of Generative Artificial Intelligence Services*, providers of generative AI services with "public opinion attributes or social mobilization capacity" must pass a security assessment and file with the CAC [@cac_measures_2023, Art. 17]. Filing (备案) applies to providers that develop or substantially modify their own models and involves two rounds of review, first by the provincial cyberspace office and then by the CAC. Providers that only call an already-filed model go through a lighter, provincial-only registration (登记) [@qian_registry_2026]. The CAC publishes both lists in batches,^[CAC filing announcements: <https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm>.] recording each service's name, its provider, and the province where the provider is registered. I compiled all batches published through 31 August 2026: 1,112 filings and 731 registrations. Sixteen filings submitted through the State-owned Assets Supervision and Administration Commission (SASAC) belong to no province and are excluded, which leaves 1,096 filings across the 31 mainland provinces. The main analysis uses filings, because they identify organizations that develop their own models; registrations serve only as a robustness check at the national level. Counts are model filings, and one organization can file several models.
+
+**National benchmarks.** I use each province's 2025 GDP (preliminary estimates from provincial statistics bureaus) and year-end 2025 resident population,^[GDP: <https://gdp.gotohui.com/topic-5423>; population: <https://m.maigoo.com/top/440821.html>. Spot checks against *Yicai* reporting match.] with province boundaries from Alibaba DataV.GeoAtlas.
+
+**Beijing filers.** Beijing's 296 filings come from 249 organizations. I geocoded each organization with the Amap (高德) place-search API by name (186 organizations); for the 63 organizations that name search could not place reliably, I geocoded the registered address from corporate registry records instead. Amap returns coordinates in China's GCJ-02 system, which I converted to WGS-84 (a shift of 500–580 m in Beijing). To validate the result, I reverse-geocoded all 249 points: every point falls in the district Amap reports for it, and all 63 address-based points lie within about 300 m of their registered address. Registry records later showed that two name-based matches had picked up a branch office or a store rather than the registered company; I moved both to their registered addresses. The points are registered locations, which are not necessarily where staff actually work.
+
+**Universities and tech parks.** The university layer contains the 34 Beijing institutions on the national Double First-Class list plus 8 AI-related institutes of the Chinese Academy of Sciences (42 points); a narrow version uses only Peking University and Tsinghua University. The tech park layer contains 15 parks that I selected by hand. Beijing's official framework, the Zhongguancun National Independent Innovation Demonstration Zone, is divided into 16 sub-parks covering 488 km², but each sub-park spans much of a district, so distance to a sub-park says little about where firms locate.^[<https://www.ncsti.gov.cn/kjdt/yqdy/>.] I therefore used named science and technology parks, most of them within these sub-parks: 12 in the core districts (such as Zhongguancun Software Park, Tsinghua Science Park, and Wangjing Science Park) and 3 in the near suburbs, including Moshu World (模数世界), an AI industry community in Yizhuang.
+
+**Study windows.** The main analysis covers Beijing's six core districts (Dongcheng, Xicheng, Chaoyang, Haidian, Fengtai, and Shijingshan): `r round(area(o4$W))` km² containing `r npoints(o4$X)` filers. The robustness window adds the four near-suburban districts of Tongzhou, Daxing, Changping, and Shunyi: `r round(area(o6$W))` km² containing `r npoints(o6$X)` filers. All Beijing layers are projected to UTM zone 50N, with distances in kilometers.
+
+## Methods
+
+### National level
+
+If the AI industry simply followed the economy, each province's share of filings would be close to its share of GDP. I use GDP as the base rate and test this with a Monte Carlo simulation. In each of 999 simulations, I hand out the 1,096 filings to provinces at random, giving each province a chance proportional to its GDP. For the observed data and for each simulation, I compute a concentration index, where 0 means filings exactly follow GDP and values close to 1 mean filings are packed into provinces with little GDP (the index is one minus twice the area under the curve of cumulative filings against cumulative GDP). If the observed index is higher than almost all simulated ones, filings are more concentrated than the economy. I run the same test with population instead of GDP, and with registrations added to filings.
+
+I then use global Moran's I to check whether provinces with more filings than their GDP predicts are neighbors of one another. Provinces count as neighbors if they share a border (queen contiguity; I link the island province of Hainan to Guangdong), and the p-value comes from 999 random permutations.
+
+### Beijing
+
+Within Beijing, I test two kinds of hypotheses, following the distinction between first-order and second-order properties. H1a and H1b are first-order hypotheses: are filers denser near universities and tech parks? I start with complete spatial randomness (CSR) as the null model, under which a filer is equally likely to be anywhere in the window, and compare filers with it in two ways. A single number tells whether filers sit closer to universities and parks than chance would place them: I compare the median distance from filers to the nearest university or park with the median in 999 patterns simulated under CSR. A curve shows how fast density falls with distance: I estimate the number of filers per km² at each distance to a university or park and compare it with an envelope from CSR simulations. I then replace the constant intensity of CSR with an intensity function that depends on these distances, by fitting inhomogeneous Poisson models in which intensity depends on the log of distance to universities (model 1), to parks, or to both (model 2). The curves look at one distance at a time; the models put universities and parks side by side. The curves drop steeply close to universities and parks and level off farther away, so I use the log of distance, adding 0.1 km to each distance to avoid log 0. A coefficient $b$ means that doubling the distance multiplies intensity by $2^b$. Because universities and parks are often close to each other, I also enter them in both orders to see how much each explains on its own. I compare the models with AIC, which rewards a model for fitting the data closely but penalizes each added variable, so a lower AIC means a better model. When one distance is added to a model that already has the other, the drop in deviance shows how much the fit improves.
+
+H2 is a second-order hypothesis: do filers cluster around one another beyond what universities and parks explain? The intensity function fitted in model 2 now serves as the base rate. I simulate 999 patterns from it and compare them with the observed pattern using the inhomogeneous pair correlation function, which shows whether filers have more neighbors at a given distance than the model predicts. Reading the curve one distance at a time can mislead: across many distances, a few will leave the band by chance, and a modest gap that appears at every distance can go unnoticed. The DCLF (Diggle–Cressie–Loosmore–Ford) test avoids both problems. It adds up the squared gap between the observed curve and the model's prediction over 0.1–2 km into one number, computes the same number for each of the 999 simulated patterns, and reports the share of simulations with a gap at least as large as the observed one as the p-value. Because several filers often share one address, I repeat the test with duplicate addresses removed. All point-pattern analysis uses the spatstat package in R [@baddeley_spatial_2015].
+
+I check whether the results are robust to two choices I made: where to draw the study area and which schools to count as universities. I rerun all the tests in a larger window, which adds four suburban districts and brings in suburban clusters such as Yizhuang, and repeat the distance test with a narrower university list that keeps only Peking University and Tsinghua University.
+
+In the larger window, model 2 still leaves one place unexplained. When I compare the number of filers within 1 km of each tech park with the number model 2 predicts, Moshu World in Yizhuang stands out. Looking into local policies, I found that a filing service station opened at Moshu World in April 2026, in a zone that rewards firms for completing a filing. I then test whether the station drew filers to the area. If it did, the area's share of new Beijing filers should rise after it opened. Using each organization's first filing date, I compare the share of new Beijing filers within 1 km of Moshu World before and after 24 April 2026, the date of the station's first filing training. Shares, unlike counts, are not inflated by the overall growth in filings. With small counts and a hypothesis that predicts an increase, I use a one-sided Fisher exact test. Since I designed this test after seeing the results, I treat it as exploratory.
+
+# Exploratory Data Analysis (EDA)
+
+## The national picture
+
+I start with the number of filings in each province. @tbl-provinces lists the eight provinces with the most filings, and @fig-province-filings maps all 31.
+
+```{r}
+#| label: tbl-provinces
+#| tbl-cap: "The eight provinces with the most generative AI filings (CAC filings through August 2026; one organization can file several models), compared with their share of 2025 GDP. LQ = share of filings / share of GDP; above 1 means more filings than GDP predicts."
+prov <- read.csv("results/results_step3_province_table.csv", fileEncoding = "UTF-8-BOM")
+prov <- prov[order(-prov$filings), ]
+kable(data.frame(
+  Province           = prov$province_en,
+  Filings            = prov$filings,
+  `Share of filings` = sprintf("%.1f%%", 100 * prov$share_filings),
+  `Share of GDP`     = sprintf("%.1f%%", 100 * prov$share_gdp),
+  `LQ (GDP)`         = sprintf("%.2f", prov$lq_gdp),
+  check.names = FALSE)[1:8, ], row.names = FALSE, align = "lrrrr")
+```
+
+Filings are concentrated in a few provinces (@tbl-provinces, @fig-province-filings). Beijing, Guangdong, and Shanghai account for 61.9% of filings but only 18.3% of GDP, and the top five provinces account for 80.3% of filings against 35.3% of GDP. To compare provinces of different sizes, I use the location quotient (LQ), a province's share of filings divided by its share of GDP. An LQ of 1 means a province has as many filings as its economy would predict; above 1 means more, and below 1 means fewer. Beijing's LQ of 7.23, for example, means its share of filings is about seven times its share of GDP. Only four provinces are above 1 (@fig-province-lq): Beijing (7.23), Shanghai (4.22), Guangdong (1.69), and Zhejiang (1.40). Jiangsu, which has the second-largest economy, is at 0.88, and Hubei, Anhui, and Shaanxi, all with strong universities and national AI pilot zones, are at 0.20 or below. The LQ is unstable for provinces with very few filings: Tibet's 0.84 rests on just two filings, and one more or one fewer would move it to 1.26 or 0.42. I therefore use the LQ only to describe which provinces have more or fewer filings than their economies predict. Whether filings follow GDP is tested formally in the Hypothesis Testing section, using all provinces together.
+
+![Generative AI filings by province (log color scale).](figures/fig14_province_filings.png){#fig-province-filings}
+
+![Filings relative to GDP (location quotient). Red provinces have more filings than their share of GDP predicts; blue provinces have fewer.](figures/fig15_province_lq_gdp.png){#fig-province-lq}
+
+## Filers in Beijing
+
+@fig-beijing-points shows each filer as a point, and @fig-kernel turns the points into a smooth map of filers per km², in which darker colors mark places with many filers close together. Both show that filers concentrate in three areas: Zhongguancun in Haidian, Shangdi–Xi'erqi to its north, and Wangjing–Jiuxianqiao in the northeast. Zhongguancun is by far the densest, at about 4 filers per km². These are the same clusters that @zhang_dbscan_2024 identify for Beijing's AI firms as a whole. Universities (triangles) sit mostly in the northwest, around Zhongguancun, while the parks (squares) are spread more widely.
+
+![Generative AI filers, universities and CAS institutes, and tech parks in Beijing's six core districts.](figures/fig6_map_core6_v2.png){#fig-beijing-points}
+
+![Kernel estimate of filer intensity in the six core districts. Darker colors mean more filers per km² nearby (Gaussian kernel, 1 km bandwidth; square-root color scale). Triangles mark universities and CAS institutes; squares mark tech parks.](figures/fig2_kernel_intensity_v2.png){#fig-kernel}
+
+# Hypothesis Testing
+
+## Nationally, filings are more concentrated than GDP
+
+```{r}
+#| label: code-step3
+#| code-summary: "Code: step 3, national concentration and Moran's I"
+#| eval: false
+#| file: scripts/step3_national.R
+```
+
+I first test whether filings across provinces follow GDP, using the concentration index and the 999 simulated allocations described in the Methods. @fig-concentration plots the concentration curves behind the index.
+
+The concentration index of filings against GDP is 0.612. If filings were allocated in proportion to GDP, the index would have a median of 0.087 and would exceed 0.111 in only 5% of the 999 simulations, so filings are far more concentrated than GDP would predict (p = 0.001; @fig-concentration). Filings are also more concentrated than population (0.718), while GDP itself is far less concentrated relative to population (0.198). Adding registrations does not change the result (0.626, p = 0.001). Because the null treats each filing as an independent draw while some organizations file several models, these p-values are somewhat optimistic, but the gap between 0.612 and 0.111 is too large to matter.
+
+![Concentration curves. The dashed line marks exact proportionality; the further a curve falls below it, the more concentrated the variable is relative to its benchmark.](figures/fig16_concentration_curves.png){#fig-concentration}
+
+Provinces with high filing intensity relative to GDP also sit next to one another (Moran's I = 0.282, p = 0.009), forming blocs around Beijing–Tianjin–Hebei, the Yangtze River Delta, and Guangdong. When registrations are added, the statistic weakens to 0.147 (p = 0.061), likely because provinces apply the registration requirement differently. Moran's I shows clustering, not spillovers: in provincial panel data, @chen_spatial_2026 find positive clustering of AI innovation together with a negative spatial lag, which they read as siphoning rather than spillover.
+
+## H1a: Filers are denser near universities
+
+```{r}
+#| label: code-step4
+#| code-summary: "Code: step 4, H1a and H2 tests (999 simulations; results loaded from results/)"
+#| eval: false
+#| file: scripts/step4_beijing_analysis.R
+```
+
+H1a asks whether filers sit closer to universities than chance would place them. @tbl-h1 compares the median distance from filers to the nearest university with the same median under CSR; its last row does the same for tech parks, which I return to under H1b.
+
+```{r}
+#| label: tbl-h1
+#| tbl-cap: "Median distance from filers to the nearest university or tech park, observed and under complete spatial randomness (CSR), six core districts. CSR median: the median of the 999 simulated medians when the same number of points is placed at random. p: share of simulations with a median distance at least as small as observed."
+h1 <- rbind(read.csv("results/results_h1_mc_test.csv"),    # universities (step 4)
+            read.csv("results/results_h1b_mc_test.csv"))   # tech parks (step 5c)
+kable(data.frame(
+  `Distance to nearest`  = c("University, broad list (42 universities and CAS institutes)",
+                             "University, narrow list (Peking University and Tsinghua University)",
+                             "Tech park (15 parks)"),
+  `Observed median (km)` = sprintf("%.2f", h1$observed_km),
+  `CSR median (km)`      = sprintf("%.2f", h1$csr_median_km),
+  p                      = sprintf("%.3f", h1$p),
+  check.names = FALSE), align = "lrrr")
+```
+
+Filers sit much closer to universities than chance would place them. Half of all filers in the core districts are within 1.29 km of a university or CAS institute, compared with 5.65 km under CSR (@tbl-h1). Intensity falls steeply with distance from the nearest university (@fig-rhohat-univ). In the universities-only model, the coefficient on log distance is `r sprintf("%.2f", coef(o4$fit)[2])`: each doubling of distance cuts intensity to about `r sprintf("%.0f%%", 100 * 2^coef(o4$fit)[2])` of its previous level. H1a is supported.
+
+![Filers per km² at each distance from the nearest university or CAS institute, compared with the range expected under complete spatial randomness (CSR).](figures/fig3_rhohat_univ_v2.png){#fig-rhohat-univ}
+
+## H1b: Filers are denser near tech parks, and parks are the stronger predictor
+
+```{r}
+#| label: code-step5
+#| code-summary: "Code: step 5, adding tech parks (999 simulations; results loaded from results/)"
+#| eval: false
+#| file: scripts/step5_parks_analysis.R
+```
+
+```{r}
+#| label: code-step5c
+#| code-summary: "Code: step 5c, median distance to tech parks vs. CSR (999 simulations; results loaded from results/)"
+#| eval: false
+#| file: scripts/step5c_parks_distance_test.R
+```
+
+Filers also sit close to tech parks. Half of all filers in the core districts are within 1.79 km of a tech park, compared with 5.94 km under CSR (@tbl-h1). Intensity falls with distance to parks as well: next to a park it is about 2.2 filers per km², and beyond about 3 km it falls below the CSR envelope (@fig-rhohat-parks). In the parks-only model, the coefficient on log distance is −1.33. With both covariates in the model, the coefficients are `r sprintf("%.2f", coef(o5$fit2)[2])` for universities and `r sprintf("%.2f", coef(o5$fit2)[3])` for parks, and both are significant at p < 0.001. H1b is supported.
+
+![Filers per km² at each distance from the nearest tech park, compared with the range expected under complete spatial randomness (CSR).](figures/fig7_rhohat_parks_v2.png){#fig-rhohat-parks}
+
+| | Core six districts | Larger window (core six + near suburbs) |
+|---|---:|---:|
+| AIC, CSR (no distances) | 1142.2 | 2024.8 |
+| AIC, universities only | 868.5 | 1451.6 |
+| AIC, parks only | 788.4 | 1217.1 |
+| AIC, universities + parks | 655.0 | 1076.2 |
+| Deviance drop, adding parks to the universities-only model | 215.5 | 377.4 |
+| Deviance drop, adding universities to the parks-only model | 135.4 | 142.9 |
+| Share of improvement unique to universities | 27.6% | 15.0% |
+| Share of improvement unique to parks | 43.9% | 39.6% |
+| Share of improvement shared | 28.6% | 45.4% |
+
+: Comparing the two covariates, fitted in both orders. Lower AIC means a better model; the deviance drop shows how much the fit improves when the second distance is added. The last three rows split model 2's total improvement over CSR into the part only universities explain, the part only parks explain, and the part both share. Source: `results/results_step5b_order.txt` (script `scripts/step5b_order_check.R`). {#tbl-models}
+
+Entering the two distances in both orders shows that tech parks are the stronger single predictor: the parks-only model fits better than the universities-only model (AIC 788.4 vs. 868.5 in the core districts, where lower is better; @tbl-models). But universities still explain a lot on their own: adding them to the parks-only model still improves the fit (the deviance drops by 135.4). Of the total improvement over CSR, 44% is unique to parks, 28% is unique to universities, and 29% is shared and cannot be attributed to either. The shared part exists because the two distances are correlated (0.44 in the core districts): Zhongguancun grew out of a suburb designated for scientific research and higher education [@zhou_zhongguancun_2005], so many parks sit next to universities. That parks predict better is consistent with evidence that industry now controls the key inputs to AI research [@ahmed_industry_2023].
+
+## H2: Filers cluster beyond what universities and parks explain
+
+Even after accounting for universities and parks, filers cluster with one another. At every distance up to 2 km, filers have more neighbors than model 2 predicts (@fig-pcf). At any one distance, the gap is within what chance could produce. But it appears at every distance, and the DCLF test, which adds it up over 0.1–2 km, rejects model 2 (p `r fmt_p(o5$dclf2$p.value)`). H2 is supported.
+
+![Pair correlation of filers under model 2 (universities + parks). The grey band is the range from 999 simulations of the model. The observed curve stays inside the band but above 1 at every distance below 2 km; the DCLF test adds up this gap and rejects the model.](figures/fig8_pcf_model2_v2.png){#fig-pcf}
+
+## Robustness
+
+```{r}
+#| label: code-step6
+#| code-summary: "Code: step 6, robustness in the larger window (999 simulations; results loaded from results/)"
+#| eval: false
+#| file: scripts/step6_robustness_window.R
+```
+
+The results so far use Beijing's six core districts and a broad list of universities, so they could depend on these two choices. I therefore rerun all the tests in a larger window that adds four near-suburban districts, Tongzhou, Daxing, Changping, and Shunyi (@fig-window10), and repeat the distance test with a narrow university list of Peking University and Tsinghua University only. @tbl-windows sets the main results for the two windows side by side.
+
+![The larger window: the six core districts plus Tongzhou, Daxing, Changping, and Shunyi. The box marks Yizhuang, discussed in the next section.](figures/fig9a_window10_map.png){#fig-window10}
+
+| | Core six districts | Larger window (core six + near suburbs) |
+|---|---:|---:|
+| Filers | 192 | 244 |
+| Median distance to nearest university, broad list of 42 (observed vs. CSR) | 1.29 vs. 5.65 km | 2.06 vs. 16.90 km |
+| Median distance to Peking University or Tsinghua University, narrow list (observed vs. CSR) | 5.99 vs. 15.88 km | 8.33 vs. 32.06 km |
+| Universities coefficient, model 1 | −1.19 | −1.15 |
+| Universities coefficient, model 2 | −0.95 | −0.73 |
+| Parks coefficient, model 2 | −1.13 | −1.19 |
+| Correlation of the two log distances across the window | 0.44 | 0.73 |
+| DCLF p, model 2 | 0.017 | 0.007 |
+
+: Main results in the two study windows. Coefficients are on log distance; a negative value means fewer filers farther away. {#tbl-windows}
+
+All conclusions hold in the larger window (@tbl-windows); every test returns p between 0.001 and 0.010. With duplicate locations removed, the DCLF test under model 2 gives p `r fmt_p(o6$dclf2_u$p.value)`. The universities coefficient shrinks more in the larger window (from −0.95 to −0.73), and the correlation between the two distances rises to 0.73, because the window now includes clusters such as Yizhuang that have parks but no universities (@fig-window10). The narrow university list gives the same answer: filers are much closer to Peking University and Tsinghua University than random points would be, in both windows (5.99 vs. 15.88 km and 8.33 vs. 32.06 km; @tbl-windows).
+
+## What the model does not explain: Yizhuang
+
+Model 2 also predicts how many filers each tech park should have within 1 km. @tbl-parks compares these predictions with the actual counts in the larger window.
+
+```{r}
+#| label: tbl-parks
+#| tbl-cap: "Filers within 1 km of each tech park, observed and predicted by model 1 (universities only) and model 2 (universities + parks), larger window. Observed: filers within 1 km of the park. Distinct locations: the number of different addresses among them. Predicted: the number each model expects within 1 km. Window: whether the park is in the core six districts or the near suburbs. Sorted by the ratio of observed to model 2."
+parks_tab <- read.csv("results/results_step6_parks_table.csv", fileEncoding = "UTF-8-BOM")
+pdesc <- read.csv("data/place_descriptions.csv", fileEncoding = "UTF-8-BOM")
+park_en <- pdesc$name_en[match(parks_tab$park, pdesc$name)]
+kable(data.frame(
+  Park                     = ifelse(is.na(park_en), parks_tab$park, park_en),
+  Window                   = ifelse(parks_tab$scope == "core6", "Core", "Near suburb"),
+  Observed                 = parks_tab$n_obs,
+  `Distinct locations`     = parks_tab$n_unique_loc,
+  `Predicted, model 1`     = sprintf("%.2f", parks_tab$exp_model1),
+  `Predicted, model 2`     = sprintf("%.2f", parks_tab$exp_model2),
+  `Observed / model 2`     = sprintf("%.1f", parks_tab$obs_over_exp2),
+  check.names = FALSE), align = "llrrrrr")
+```
+
+One park stands out (@tbl-parks). Within 1 km of Moshu World in Yizhuang, there are 14 filers where model 2 predicts about one, a ratio of 13.5, far higher than at any other park. The universities-only model predicts almost none (0.07). The 14 filers occupy only five addresses, and 13 of them are in two building complexes (@fig-yizhuang).
+
+![Filers within 1 km of Moshu World in Yizhuang. Numbers show filers registered in the same building complex.](figures/fig9b_yizhuang_zoom.png){#fig-yizhuang width=60%}
+
+```{r}
+#| label: run-step7
+#| output: false
+# Step 7 builds the interactive maps (below) and the timing test; no simulations, under a minute.
+source("scripts/step7_interactive_map.R", local = knitr::knit_global())
+n_before      <- sum(!firms$after_center)
+n_after       <- sum(firms$after_center)
+n_near_before <- sum(firms$near_moshu & !firms$after_center)
+n_near_after  <- sum(firms$near_moshu & firms$after_center)
+```
+
+Why do so many filers cluster around Moshu World? Looking into local policy, I found a series of measures aimed at AI firms and, from 2026, at filing itself. Since 2024, the Beijing Economic-Technological Development Area has offered ¥100 million a year in compute vouchers to AI firms operating in the zone.^[Compute voucher guidelines: <https://kfqgw.beijing.gov.cn/zwgkkfq/2024zcwj/202608/W020260826569730189158.doc>.] In April 2026, a model-filing service station opened at Moshu World; it held its first filing-compliance training on 24 April, and the zone offers a ¥1 million award to qualifying firms that complete a filing.^[<https://news.zol.com.cn/1173/11730673.html>.] The station's first five firms passed filing in June,^[<https://kfqgw.beijing.gov.cn/ywdt/kjcgzhgd/kjqy/202606/t20260612_4697828.html>.] and in July the zone launched an instant-subsidy platform for model vouchers.^[<https://www.stdaily.com/web/gdxw/2026-07/15/content_547656.html>.] By mid-October 2026, firms in the zone had filed 49 models, 38 of them in 2026.^[<https://www.beijing.gov.cn/ywdt/gzdt/202610/t20261015_4903579.html>.]
+
+The timing of filings near Moshu World matches this sequence. Before 24 April 2026, `r n_near_before` of `r n_before` new Beijing filers (`r sprintf("%.1f%%", 100 * sh_before)`) were registered within 1 km of Moshu World; afterwards, `r n_near_after` of `r n_after` (`r sprintf("%.1f%%", 100 * sh_after)`) were (one-sided Fisher exact test, p `r fmt_p(ft$p.value)`). The test has clear limits: the station had been open for only about four months by the end of the data, and the date of the first training only approximates when it began operating.
+
+::: {.content-visible when-format="html"}
+The interactive maps below show this sequence: click Moshu World on Map A for the policy timeline, or press Play on Map B to watch the cluster appear after April 2026.
+:::
+
+## Interactive maps
+
+::: {.content-visible when-format="html"}
+Two interactive maps let readers explore these results.
+
+Map A shows which filers model 2 explains. For each filer, it compares the number of other filers within 1 km with the number model 2 predicts in the same disc: blue points are explained (at most twice the prediction, or fewer than three neighbors), purple points have two to five times the prediction, and magenta points have more than five times. Click a filer, university, or park for a short description; click Moshu World for the policy timeline and the timing test. The layers button in the top-right corner (the stacked-layers icon) switches the base map and turns layers on or off, including 1 km zones around universities and parks and, in gray, the filers outside the study window, which are hidden at first.
+
+```{r}
+#| label: map-explained
+#| eval: !expr knitr::is_html_output()
+#| column: page-right
+#| fig-height: 6.5
+mA
+```
+
+Map B adds filers month by month, by first filing date. Press Play to watch the Yizhuang cluster appear in 2026, after the service station opened. The same layers button switches the base map and turns the district borders and the 1 km circle around Moshu World on or off.
+
+```{r}
+#| label: map-time
+#| eval: !expr knitr::is_html_output()
+#| column: page-right
+#| fig-height: 6.5
+mB
+```
+:::
+
+::: {.content-visible when-format="pdf"}
+The two interactive maps are available in the HTML version of this manuscript.
+:::
+
+# Discussion
+
+Within Beijing, tech parks predict where filers are better than universities do, but universities still matter on their own. The two are hard to separate completely, because parks and universities themselves cluster together: Zhongguancun grew out of a district set aside for research and higher education [@zhou_zhongguancun_2005], and parks such as Tsinghua Science Park sit next to campuses. Nearly 30% of what the two distances explain is shared and cannot be assigned to either. Therefore, part of the parks' advantage may come from universities indirectly, through parks built to turn university research into firms.
+
+Still, parks explain more on their own than universities do. This fits how AI research has changed: firms, not universities, now hold most of the computing power, data, and researchers that frontier AI needs [@ahmed_industry_2023]. Cost is one reason. Developing a model and running it as a public service takes more computing power, data, and staff than most universities can pay for, so filing is mostly a firm's business: of Beijing's 249 filers, 195 are private firms and only 11 are universities or research institutes. Therefore, being close to other firms, and to the offices and infrastructure that parks provide, matters more for where filers locate than being close to a campus. The university effect that remains may work through people, as it did when U.S. biotechnology firms were founded near star scientists [@zucker_intellectual_1998].
+
+Two cautions apply. First, universities can support AI firms in ways that do not depend on being nearby. In China, firms and universities often work together through formal industry–university–research (产学研) partnerships, such as joint labs and jointly funded research projects, and these partnerships link firms to universities in other regions as well as their own [@ma_innovation_2016]. Because my models measure only distance, they capture the support that comes with being nearby and leave out support of this kind. Second, a park bundles office space, infrastructure, neighboring firms, and park policies, and distance to a park cannot tell which of these draws filers. Future work could separate them in two ways: by comparing parks that offer different mixes of these features, such as parks with and without AI-specific subsidies, or by comparing how strongly parks draw AI filers and ordinary firms, using the control group proposed in the Roadmap. Office space and infrastructure draw all kinds of firms, so if parks draw AI filers more strongly than ordinary firms, AI filers are responding to something more. That could be AI-specific policy, or ties to particular kinds of firms, such as compute and data providers or the clients that use their models.
+
+Even after distance to universities and parks is accounted for, filers sit closer to one another than model 2 predicts, as H2 expected, and this extra clustering is strongest at distances under about 0.7 km (@fig-pcf). Two things can produce it. One is agglomeration: firms gain from being near other firms, through shared workers, ideas, and clients, and these gains fade quickly with distance [@arzaghi_networking_2008; @rosenthal_close_2020]. In high-tech industries, clustering itself also makes inventors more productive [@moretti_clusters_2021]. The other is that several filers are registered at the same address. Sometimes that means firms share a building, such as an incubator, which is agglomeration at its finest scale. But it can also mean an address where firms register but do little work, and then the cluster shows where firms register rather than where they work. The registry records from Yizhuang, discussed next, suggest that much of the cluster there is likely of the second kind.
+
+Yizhuang is where the model fits worst, and its registry records suggest that much of its cluster reflects where firms register rather than where they work. The addresses are crowded: the 14 filers within 1 km of Moshu World share only five addresses, and 13 of them are registered in two building complexes on Kegu 1st Street, where room numbers are split into units such as 605-7B. Another address in the zone is labeled a cluster registration (集群注册), an arrangement that lets many firms register at a single address. The registered entities also have almost no staff. Of the zone's 29 filers, seven reported no insured employees in their 2025 annual reports and 13 reported two or fewer, although three were founded only in late 2025. For four firms, the records point directly to work done elsewhere: two have no insured employees at the registered entity but large workforces in their branches, with 175 branch offices in one case and 920 insured employees in the other, and two list mailing addresses in Haidian and Fengtai. Taken together, this evidence makes it likely that many of these filers registered in the zone without moving much of their work there. Finding out where these filers' staff actually work is part of the Roadmap.
+
+So why would firms register in Yizhuang without working there? The likely answer is the zone's own policy. Yizhuang offers a ¥1 million award for completing a filing, along with compute and model vouchers, and in April 2026 it opened a service station that helps firms prepare their filings. The timing fits: after the station opened, the share of new Beijing filers registered near it rose from `r sprintf("%.1f%%", 100 * sh_before)` to `r sprintf("%.1f%%", 100 * sh_after)`. Therefore, the Yizhuang cluster is very likely a product of the zone's policy, which distance to universities and parks cannot capture.
+
+Yizhuang is the clearest case of local government shaping the filing map, and it is not the only place where governments pay for filings: dozens of city and district governments now reward each generative AI filing [@qian_landscape_2026]. Government guidance funds may steer registrations as well. Local funds are normally required to invest in designated locations [@wei_promise_2023], and national evaluation rules issued in January 2026 give a fund no credit if it requires a portfolio firm to move its registered address [@yan_fund_2026], a sign that such requirements have been in use. However, because this study is descriptive rather than causal, I cannot test whether such requirements moved Beijing's filers. What these policies clearly steer is where firms register and file. A registration drawn by a reward reflects the reward, not the firm's own need to be near universities, parks, or other firms, so it is not evidence that AI work itself clusters there. Therefore, for anyone who uses filing counts to measure AI capability, the filing map is partly a map of where local governments reward filing. It still says a great deal about where AI firms are, as the university and park results show, but counts from places with generous rewards should be read with care.
+
+## Limitations
+
+Several limitations qualify these results. At the national level, 31 provinces give Moran's I limited power, and organizations that file several models make the national p-values optimistic. Within Beijing, the points mark registered locations. As the Yizhuang records show, a registered location is not always where staff work, and insurance records cannot fully settle the question, because they miss staff hired through a parent company or a labor-dispatch agency. In addition, I selected the tech parks by hand, and the list includes Moshu World, which is itself an AI park and so raises the fit of the parks model. All distances are straight-line distances, while road-network distances would better reflect how far apart firms and universities really are. Because the models use log distance, a roughly constant detour factor would shift the intercept rather than the coefficients, so the main results are unlikely to change, but I have not tested this. The Yizhuang timing test was designed after seeing the residuals, so it is exploratory. Finally, the analysis covers a single point in time. New technologies tend to start out concentrated and spread only slowly [@kalyani_diffusion_2025], so today's concentration may partly reflect an early stage of the industry.
+
+# Conclusion
+
+This project asked where China's generative AI industry is located and why it clusters where it does. Nationally, filings are far more concentrated than the economy: Beijing alone holds 27% of them with 3.7% of GDP, and provinces with many filings relative to their GDP sit next to one another. Within Beijing, I considered three explanations. Tech parks are the strongest predictor of where filers are, and universities still matter on their own; even after both are taken into account, filers cluster around one another. These results hold when I enlarge the study area. The third explanation, promotion by local governments, finds support in Yizhuang.
+
+Yizhuang shows how much local promotion can matter. Within 1 km of Moshu World, 14 filers are registered where the model predicts about one, and 13 of them sit in just two building complexes. In April 2026 the zone opened a filing service station there and began offering a one-million-yuan award to firms that complete a filing. After the station opened, the area's share of new Beijing filers rose from 3.2% to 12.5%, and many of these filers report few or no insured employees at their registered addresses. The timing shows that the rewards and the rise in filings are very likely linked.
+
+This matters for how we read China's AI industry. Chinese local governments compete to attract the industries they favor, and they often reward firms for reaching administrative milestones, such as a patent or a filing. Official records like the filing lists therefore show both where AI firms are and where local governments have chosen to promote them, and reading China's AI geography from these records means reading local policy along with it. For policy, this has two implications. A region's filing count overstates its AI capability where local governments pay for filings, and a reward program can raise filings by changing where firms register, without adding new capability.
+
+## Roadmap
+
+The most useful next step is to test the Yizhuang finding outside Beijing. Guangzhou and Shanghai opened similar filing service stations earlier, in Pazhou in July 2024 and in Pudong in October 2024. Because these places are chosen before looking at their data, checking whether filings near those stations rose after they opened would be a cleaner test of the policy than the Yizhuang test, which I designed after seeing the map.
+
+A second step is to find out where the filers registered in Yizhuang actually work. If most of them operate elsewhere, the rewards moved registrations rather than activity. Registry annual reports, which list insured employees, mailing addresses, and branch offices, and job postings, which list work addresses, can answer this filer by filer. I have collected registry records for the 29 filers in the zone, and the same check could be extended to filers across Beijing.
+
+Finally, two improvements would make the Beijing results more convincing. Road-network distances, suggested at the project showcase, would measure how far firms really are from universities and parks, since straight-line distances ignore rivers, rail lines, and the layout of the roads. And a control group of ordinary firms, built from bulk registered addresses in corporate registry records, would compare AI filers with firms in general rather than with random points [@duranton_testing_2005].
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+# Appendix: Geocoding code {.appendix}
+
+These scripts call the Amap API and need a private key, so they are shown here but not run.
+
+```{r}
+#| label: code-geocode
+#| code-summary: "Code: geocoding by name"
+#| eval: false
+#| file: scripts/geocoding/geocode_beijing.R
+```
+
+```{r}
+#| label: code-validate
+#| code-summary: "Code: reverse-geocoding validation"
+#| eval: false
+#| file: scripts/geocoding/validate_geocodes.R
+```

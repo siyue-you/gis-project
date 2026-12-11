@@ -1,0 +1,58 @@
+name,type,name_en,desc_en
+北京大学,university,Peking University,Comprehensive research university; one of China's two leading universities.
+清华大学,university,Tsinghua University,"Leading research university, strongest in engineering and computer science."
+中国科学院大学,university,University of Chinese Academy of Sciences,Graduate-focused university of the Chinese Academy of Sciences.
+中国人民大学,university,Renmin University of China,Research university strongest in the social sciences and humanities.
+北京协和医学院,university,Peking Union Medical College,Elite medical school.
+北京航空航天大学,university,Beihang University,"Aeronautics, astronautics and engineering."
+北京理工大学,university,Beijing Institute of Technology,Engineering university with close ties to the defense industry.
+北京师范大学,university,Beijing Normal University,Leading teacher-education and research university.
+中国农业大学,university,China Agricultural University,Agriculture and life sciences.
+中央民族大学,university,Minzu University of China,University focused on ethnic-minority studies.
+中央财经大学,university,Central University of Finance and Economics,Finance and economics.
+对外经济贸易大学,university,University of International Business and Economics,International trade and business.
+北京邮电大学,university,Beijing University of Posts and Telecommunications,Telecommunications and computing.
+北京外国语大学,university,Beijing Foreign Studies University,Foreign languages and international studies.
+北京交通大学,university,Beijing Jiaotong University,Transportation and engineering.
+中国政法大学,university,China University of Political Science and Law,Law.
+北京科技大学,university,University of Science and Technology Beijing,"Materials, metallurgy and engineering."
+中国传媒大学,university,Communication University of China,Media and communication.
+北京工业大学,university,Beijing University of Technology,Municipal engineering university.
+北京化工大学,university,Beijing University of Chemical Technology,Chemical engineering.
+北京林业大学,university,Beijing Forestry University,Forestry and ecology.
+华北电力大学,university,North China Electric Power University,Electric power engineering.
+中央音乐学院,university,Central Conservatory of Music,Music conservatory.
+首都师范大学,university,Capital Normal University,Municipal teacher-education university.
+北京中医药大学,university,Beijing University of Chinese Medicine,Traditional Chinese medicine.
+中国地质大学(北京),university,China University of Geosciences (Beijing),Geosciences.
+中国矿业大学(北京),university,China University of Mining and Technology (Beijing),Mining engineering.
+中国石油大学(北京),university,China University of Petroleum (Beijing),Petroleum engineering.
+北京体育大学,university,Beijing Sport University,Sports science.
+中国人民公安大学,university,People's Public Security University of China,Policing and public-security studies.
+外交学院,university,China Foreign Affairs University,"Diplomacy, affiliated with the Ministry of Foreign Affairs."
+中央美术学院,university,Central Academy of Fine Arts,Fine arts.
+中央戏剧学院,university,Central Academy of Drama,Theatre and drama.
+中国音乐学院,university,China Conservatory of Music,Music.
+中国科学院自动化研究所,cas,"Institute of Automation, CAS",AI and pattern recognition; developer of the Zidong Taichu multimodal model.
+中国科学院计算技术研究所,cas,"Institute of Computing Technology, CAS","Computer architecture and AI; the institute that Lenovo, Loongson and Cambricon grew out of."
+中国科学院软件研究所,cas,"Institute of Software, CAS",Software and operating-systems research.
+中国科学院信息工程研究所,cas,"Institute of Information Engineering, CAS",Information and cyber security.
+中国科学院数学与系统科学研究院,cas,"Academy of Mathematics and Systems Science, CAS",Mathematics and systems science.
+中国科学院半导体研究所,cas,"Institute of Semiconductors, CAS",Semiconductor physics and devices.
+中国科学院声学研究所,cas,"Institute of Acoustics, CAS",Acoustics and speech technology.
+中国科学院空天信息创新研究院,cas,"Aerospace Information Research Institute, CAS",Remote sensing and aerospace information.
+中关村软件园,park,Zhongguancun Software Park,Software and IT park in northwest Haidian that hosts the Beijing offices of many large tech firms.
+上地信息产业基地,park,Shangdi Information Industry Base,"Haidian IT cluster near Xi'erqi, home to Baidu's headquarters building."
+清华科技园,park,Tsinghua Science Park (TusPark),Tsinghua University's science park next to the campus.
+中关村东升科技园,park,Zhongguancun Dongsheng Science Park,Haidian science park for startups and R&D firms.
+中关村创业大街,park,Zhongguancun Inno Way,Startup street lined with incubators and venture investors.
+望京科技园,park,Wangjing Science and Technology Park,Chaoyang tech park in Wangjing; many internet firms have offices nearby.
+电子城科技园（酒仙桥）,park,Electronics City Science Park (Jiuxianqiao),Former electronics-industry district in Chaoyang that now hosts tech offices.
+丰台科技园（总部基地）,park,Fengtai Science Park (Headquarters Base),Southwest Beijing park for corporate headquarters and rail technology.
+中关村石景山园,park,Zhongguancun Shijingshan Park,Shijingshan district's science park.
+首钢园,park,Shougang Park,"Former Shougang steel mill turned technology and culture park, a 2022 Winter Olympics venue."
+中关村东城园,park,Zhongguancun Dongcheng Park,Dongcheng district's science park for culture and digital industries.
+德胜科技园（西城）,park,Desheng Science Park (Xicheng),Xicheng district's science park near Deshengmen.
+未来科学城（昌平）,park,Future Science City (Changping),Changping zone for state-owned firms' R&D centers and energy technology.
+中关村生命科学园（昌平）,park,Zhongguancun Life Science Park (Changping),Biotech and life-science park.
+模数世界（亦庄）,park,Moshu World (Yizhuang),AI industry community in Beijing E-Town that hosts a model-filing service station.
